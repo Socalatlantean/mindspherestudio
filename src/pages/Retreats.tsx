@@ -58,10 +58,10 @@ export default function Retreats() {
                     <Sunrise className="w-8 h-8 text-white" />
                   </div>
                   <div className="space-y-3">
-                    <h3 className="font-serif text-2xl font-semibold">Morning Practices</h3>
+                    <h3 className="font-serif text-2xl font-semibold">Immersive Retreats</h3>
                     <p className="text-muted-foreground leading-relaxed">
-                      Begin each day with grounding rituals and nervous-system calibration. 
-                      Movement, breathwork, and guided meditation to activate coherence.
+                      Environments for deep nervous-system recalibration and conscious reset. 
+                      From yoga and breathwork to entheogenic and flow-state experiences, our retreats blend neuroscience, art, and ritual to restore presence and expand awareness.
                     </p>
                   </div>
                 </div>
@@ -73,10 +73,10 @@ export default function Retreats() {
                     <Palette className="w-8 h-8 text-white" />
                   </div>
                   <div className="space-y-3">
-                    <h3 className="font-serif text-2xl font-semibold">Design Sessions</h3>
+                    <h3 className="font-serif text-2xl font-semibold">Mindsphere Summits</h3>
                     <p className="text-muted-foreground leading-relaxed">
-                      Turn vision into actionable structure. Workshop your life design, 
-                      clarify purpose, and map behavioral patterns into conscious creation.
+                      A convergence of thinkers, creators, and futurists. 
+                      Our summits merge innovation expos with conscious dialogue — exploring emerging technologies, ethical design, and the evolving landscape of human potential.
                     </p>
                   </div>
                 </div>
@@ -90,8 +90,8 @@ export default function Retreats() {
                   <div className="space-y-3">
                     <h3 className="font-serif text-2xl font-semibold">Integration Labs</h3>
                     <p className="text-muted-foreground leading-relaxed">
-                      Personalized strategies synced to the Mindsphere app. 
-                      Build your operating system for sustained growth beyond the retreat.
+                      Applied exploration of frontier technologies and ideas. 
+                      Labs function as experimental ecosystems where participants document, test, and prototype human-tech interfaces — bridging research with real-world application.
                     </p>
                   </div>
                 </div>
