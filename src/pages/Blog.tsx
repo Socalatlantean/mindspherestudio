@@ -50,7 +50,7 @@ const blogPosts = [
   },
 ];
 
-const categories = ["All", "Psychology", "Design", "Futurism", "Culture", "Insights", "Robotics", "Augmented Reality", "Biotechnical"];
+const categories = ["All", "Psychology", "Design", "Futurism", "Culture", "Insights", "Robotics", "Augmented Reality", "Biotechnical", "Neurotechnology", "Wearables", "Hydro-Architectures", "Ethics", "Behavioral Science", "Human Systems", "Environmental Intelligence", "Aesthetics of Consciousness"];
 
 export default function Blog() {
   return (
