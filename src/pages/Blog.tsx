@@ -4,57 +4,46 @@ import { Input } from "@/components/ui/input";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { Search } from "lucide-react";
-
-const blogPosts = [
-  {
-    id: 1,
-    title: "The Architecture of Awareness",
-    category: "Psychology",
-    excerpt: "How consciousness emerges through the interplay of regulation, attachment, and neural patterning.",
-    image: "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800&q=80",
-  },
-  {
-    id: 2,
-    title: "Designing for Consciousness",
-    category: "Design",
-    excerpt: "The intersection of human-centered design and nervous system science.",
-    image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&q=80",
-  },
-  {
-    id: 3,
-    title: "The Future of Adaptive Systems",
-    category: "Futurism",
-    excerpt: "How AI and psychology converge to create truly intelligent interfaces.",
-    image: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=800&q=80",
-  },
-  {
-    id: 4,
-    title: "Polyvagal Theory in Practice",
-    category: "Psychology",
-    excerpt: "Understanding the autonomic ladder and its role in human connection.",
-    image: "https://images.unsplash.com/photo-1507413245164-6160d8298b31?w=800&q=80",
-  },
-  {
-    id: 5,
-    title: "Biophilic Design Principles",
-    category: "Design",
-    excerpt: "Creating spaces that mirror natural regulation patterns.",
-    image: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
-  },
-  {
-    id: 6,
-    title: "The Enneagram as Operating System",
-    category: "Insights",
-    excerpt: "Personality typology meets behavioral architecture.",
-    image: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80",
-  },
-];
-
+const blogPosts = [{
+  id: 1,
+  title: "The Architecture of Awareness",
+  category: "Psychology",
+  excerpt: "How consciousness emerges through the interplay of regulation, attachment, and neural patterning.",
+  image: "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800&q=80"
+}, {
+  id: 2,
+  title: "Designing for Consciousness",
+  category: "Design",
+  excerpt: "The intersection of human-centered design and nervous system science.",
+  image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&q=80"
+}, {
+  id: 3,
+  title: "The Future of Adaptive Systems",
+  category: "Futurism",
+  excerpt: "How AI and psychology converge to create truly intelligent interfaces.",
+  image: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=800&q=80"
+}, {
+  id: 4,
+  title: "Polyvagal Theory in Practice",
+  category: "Psychology",
+  excerpt: "Understanding the autonomic ladder and its role in human connection.",
+  image: "https://images.unsplash.com/photo-1507413245164-6160d8298b31?w=800&q=80"
+}, {
+  id: 5,
+  title: "Biophilic Design Principles",
+  category: "Design",
+  excerpt: "Creating spaces that mirror natural regulation patterns.",
+  image: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80"
+}, {
+  id: 6,
+  title: "The Enneagram as Operating System",
+  category: "Insights",
+  excerpt: "Personality typology meets behavioral architecture.",
+  image: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80"
+}];
 const categories = ["All", "Psychology", "Design", "Futurism", "Culture", "Insights", "Robotics", "Augmented Reality", "Biotechnical", "Neurotechnology", "Wearables", "Hydro-Architectures", "Ethics", "Behavioral Science", "Human Systems", "Environmental Intelligence", "Aesthetics of Consciousness"];
-
 export default function Blog() {
-  return (
-    <div className="min-h-screen">
+  return <div className="min-h-screen">
       <Navigation />
       
       {/* Hero */}
@@ -64,17 +53,12 @@ export default function Blog() {
             <h1 className="font-serif text-5xl md:text-6xl font-bold">
               <span className="text-gradient">Futureform</span>
             </h1>
-            <p className="text-xl text-muted-foreground">
-              The Mindsphere Journal—where psychology, design, and futurism converge.
-            </p>
+            <p className="text-muted-foreground text-center text-lg">The Mindsphere Journal—Exploring emerging intelligence, design, and technology to architect a more conscious future.</p>
             
             {/* Search */}
             <div className="relative max-w-xl mx-auto mt-8">
               <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-muted-foreground w-5 h-5" />
-              <Input 
-                placeholder="Find topics on mind, systems, and future design..."
-                className="pl-12 py-6 rounded-full"
-              />
+              <Input placeholder="Find topics on mind, systems, and future design..." className="pl-12 py-6 rounded-full" />
             </div>
           </div>
         </div>
@@ -84,16 +68,9 @@ export default function Blog() {
       <section className="py-8 border-b border-border/50">
         <div className="container mx-auto px-6">
           <div className="flex flex-wrap justify-center gap-3">
-            {categories.map((category) => (
-              <Button
-                key={category}
-                variant={category === "All" ? "default" : "outline"}
-                size="sm"
-                className="rounded-full"
-              >
+            {categories.map(category => <Button key={category} variant={category === "All" ? "default" : "outline"} size="sm" className="rounded-full">
                 {category}
-              </Button>
-            ))}
+              </Button>)}
           </div>
         </div>
       </section>
@@ -105,11 +82,7 @@ export default function Blog() {
             <Card className="overflow-hidden glass-effect border-primary/20 hover:shadow-2xl transition-all duration-500">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
                 <div className="relative h-64 md:h-auto">
-                  <img 
-                    src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800&q=80"
-                    alt="Featured article"
-                    className="absolute inset-0 w-full h-full object-cover"
-                  />
+                  <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800&q=80" alt="Featured article" className="absolute inset-0 w-full h-full object-cover" />
                   <div className="absolute top-4 left-4">
                     <span className="px-3 py-1 rounded-full bg-primary text-primary-foreground text-xs font-medium">
                       Featured
@@ -139,18 +112,11 @@ export default function Blog() {
       <section className="py-16">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-            {blogPosts.map((post, index) => (
-              <Card 
-                key={post.id} 
-                className="overflow-hidden glass-effect border-primary/20 hover:shadow-xl transition-all duration-500 animate-fade-up"
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
+            {blogPosts.map((post, index) => <Card key={post.id} className="overflow-hidden glass-effect border-primary/20 hover:shadow-xl transition-all duration-500 animate-fade-up" style={{
+            animationDelay: `${index * 0.1}s`
+          }}>
                 <div className="relative h-48 overflow-hidden">
-                  <img 
-                    src={post.image}
-                    alt={post.title}
-                    className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
-                  />
+                  <img src={post.image} alt={post.title} className="w-full h-full object-cover transition-transform duration-500 hover:scale-110" />
                 </div>
                 <div className="p-6 space-y-3">
                   <span className="text-xs font-medium text-accent">{post.category}</span>
@@ -164,8 +130,7 @@ export default function Blog() {
                     Read more →
                   </Button>
                 </div>
-              </Card>
-            ))}
+              </Card>)}
           </div>
         </div>
       </section>
@@ -182,11 +147,7 @@ export default function Blog() {
                 Receive updates on the evolution of consciousness and design.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto mt-6">
-                <Input 
-                  placeholder="Your email"
-                  type="email"
-                  className="rounded-full"
-                />
+                <Input placeholder="Your email" type="email" className="rounded-full" />
                 <Button className="rounded-full whitespace-nowrap">
                   Subscribe
                 </Button>
@@ -197,6 +158,5 @@ export default function Blog() {
       </section>
       
       <Footer />
-    </div>
-  );
+    </div>;
 }
