@@ -11,18 +11,29 @@ export default function Retreats() {
       
       {/* Hero */}
       <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden pt-20">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-accent/10 to-background" />
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,hsl(var(--primary))_1px,transparent_1px)] bg-[length:40px_40px]" />
+        {/* Big Sur Background */}
+        <div className="absolute inset-0">
+          <img 
+            src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80" 
+            alt="Big Sur coastline" 
+            className="w-full h-full object-cover"
+          />
         </div>
         
+        {/* Overlays for readability and aesthetic blend */}
+        <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/40 to-background/80" />
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-accent/5 to-transparent" />
+        
+        {/* Glass effect overlay */}
+        <div className="absolute inset-0 backdrop-blur-[2px]" />
+        
         <div className="container relative z-10 mx-auto px-6 text-center">
-          <h1 className="font-serif text-5xl md:text-7xl font-bold mb-6 animate-fade-up">
+          <h1 className="font-serif text-5xl md:text-7xl font-bold mb-6 animate-fade-up drop-shadow-2xl">
             Reset the System.
             <br />
             <span className="text-gradient">Expand the Map.</span>
           </h1>
-          <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-3xl mx-auto animate-fade-up" style={{ animationDelay: "0.2s" }}>
+          <p className="text-xl md:text-2xl text-foreground/90 mb-8 max-w-3xl mx-auto animate-fade-up drop-shadow-lg" style={{ animationDelay: "0.2s" }}>
             Immersive retreats and summits bridging regulation, design, and future literacy.
           </p>
         </div>
