@@ -53,7 +53,7 @@ export default function Blog() {
             <h1 className="font-serif text-5xl md:text-6xl font-bold">
               <span className="text-gradient">Futureform</span>
             </h1>
-            <p className="text-muted-foreground text-center text-lg">The Mindsphere Journal—Exploring emerging intelligence, design, and technology to architect a more conscious future.</p>
+            <p className="text-muted-foreground text-center text-lg">Exploring emerging intelligence, design, and technology to architect a more conscious future.</p>
             
             {/* Search */}
             <div className="relative max-w-xl mx-auto mt-8">
