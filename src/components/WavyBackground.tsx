@@ -109,6 +109,52 @@ function SecondaryWave() {
   );
 }
 
+function TertiaryWave() {
+  const meshRef = useRef<THREE.Mesh>(null);
+
+  const geometry = useMemo(() => {
+    return new THREE.PlaneGeometry(22, 22, 70, 70);
+  }, []);
+
+  useFrame(({ clock }) => {
+    if (meshRef.current) {
+      const time = clock.getElapsedTime();
+      const positions = geometry.attributes.position;
+
+      for (let i = 0; i < positions.count; i++) {
+        const x = positions.getX(i);
+        const y = positions.getY(i);
+
+        // Warmer, softer wave pattern
+        const wave1 = Math.sin(x * 0.25 - time * 0.35) * 0.65;
+        const wave2 = Math.cos(y * 0.3 + time * 0.45) * 0.55;
+        const wave3 = Math.sin((x + y) * 0.18 - time * 0.3) * 0.45;
+
+        const z = wave1 + wave2 + wave3;
+        positions.setZ(i, z);
+      }
+
+      positions.needsUpdate = true;
+      geometry.computeVertexNormals();
+
+      meshRef.current.rotation.z = Math.sin(time * 0.12) * 0.04;
+    }
+  });
+
+  return (
+    <mesh ref={meshRef} geometry={geometry} rotation={[-Math.PI / 3.8, 0, 0]} position={[-3, 1, -9]}>
+      <meshStandardMaterial
+        color="#ffb5a0"
+        transparent
+        opacity={0.08}
+        side={THREE.DoubleSide}
+        metalness={0.6}
+        roughness={0.4}
+      />
+    </mesh>
+  );
+}
+
 export function WavyBackground() {
   return (
     <div className="absolute inset-0 opacity-60">
@@ -119,10 +165,12 @@ export function WavyBackground() {
         <ambientLight intensity={0.8} />
         <pointLight position={[10, 10, 10]} intensity={1.5} color="#ffffff" />
         <pointLight position={[-10, -10, -10]} intensity={0.8} color="#00d4ff" />
+        <pointLight position={[8, -8, 5]} intensity={0.6} color="#ffb5a0" />
         <spotLight position={[0, 15, 10]} angle={0.3} intensity={1} color="#6e59a5" />
         
         <WavyPlane />
         <SecondaryWave />
+        <TertiaryWave />
       </Canvas>
     </div>
   );
