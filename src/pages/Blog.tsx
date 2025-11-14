@@ -1,9 +1,11 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
-import { Search, BookOpen, Brain, Cpu, Users, Lightbulb, ArrowRight, FileText } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Search, BookOpen, Brain, Cpu, Users, Lightbulb, ArrowRight, FileText, X } from "lucide-react";
 const blogPosts = [{
   id: 1,
   title: "The Architecture of Awareness",
@@ -58,8 +60,58 @@ const archivePoints = [
   "Solar-punk forecasts and long-term civilization scenarios"
 ];
 export default function Blog() {
+  const [selectedPost, setSelectedPost] = useState<typeof blogPosts[0] | null>(null);
+  
   return <div className="min-h-screen">
       <Navigation />
+      
+      {/* Article Dialog */}
+      <Dialog open={!!selectedPost} onOpenChange={(open) => !open && setSelectedPost(null)}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+          {selectedPost && (
+            <>
+              <DialogHeader>
+                <div className="space-y-4">
+                  <span className="text-primary font-medium text-sm uppercase tracking-wide">
+                    {selectedPost.category}
+                  </span>
+                  <DialogTitle className="font-serif text-3xl font-bold">
+                    {selectedPost.title}
+                  </DialogTitle>
+                </div>
+              </DialogHeader>
+              <div className="space-y-6 mt-6">
+                <img 
+                  src={selectedPost.image} 
+                  alt={selectedPost.title}
+                  className="w-full h-64 object-cover rounded-lg"
+                />
+                <DialogDescription className="text-lg text-foreground/90 leading-relaxed">
+                  {selectedPost.excerpt}
+                </DialogDescription>
+                <div className="prose prose-lg max-w-none text-foreground/80">
+                  <p>
+                    This article explores the intersection of consciousness, technology, and human potential. 
+                    Through rigorous analysis and systems thinking, we examine how emerging patterns in 
+                    behavioral science, adaptive design, and relational intelligence converge to shape 
+                    our collective future.
+                  </p>
+                  <p>
+                    Drawing from polyvagal theory, nervous system science, and ethical technology frameworks, 
+                    this piece offers insights into how we can architect more conscious, compassionate, and 
+                    technologically fluent societies.
+                  </p>
+                  <p>
+                    The future is not predetermined—it is designed. Through intentional integration of 
+                    emotional literacy, systems awareness, and adaptive intelligence, we can create 
+                    pathways toward a more evolved civilization.
+                  </p>
+                </div>
+              </div>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
       
       {/* Hero Statement */}
       <section className="pt-32 pb-16 bg-gradient-to-b from-secondary/30 to-background">
@@ -156,7 +208,7 @@ export default function Blog() {
                   </span>
                   <h3 className="font-serif text-3xl font-bold">{blogPosts[0].title}</h3>
                   <p className="text-muted-foreground text-lg">{blogPosts[0].excerpt}</p>
-                  <Button className="w-fit group">
+                  <Button className="w-fit group" onClick={() => setSelectedPost(blogPosts[0])}>
                     Read Article
                     <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </Button>
@@ -216,7 +268,11 @@ export default function Blog() {
                     </span>
                     <h3 className="font-serif text-xl font-bold">{post.title}</h3>
                     <p className="text-muted-foreground">{post.excerpt}</p>
-                    <Button variant="ghost" className="p-0 h-auto font-medium text-primary hover:text-primary/80">
+                    <Button 
+                      variant="ghost" 
+                      className="p-0 h-auto font-medium text-primary hover:text-primary/80"
+                      onClick={() => setSelectedPost(post)}
+                    >
                       Read More →
                     </Button>
                   </div>
