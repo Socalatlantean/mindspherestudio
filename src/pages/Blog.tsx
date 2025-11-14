@@ -3,7 +3,7 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
-import { Search } from "lucide-react";
+import { Search, BookOpen, Brain, Cpu, Users, Lightbulb, ArrowRight, FileText } from "lucide-react";
 const blogPosts = [{
   id: 1,
   title: "The Architecture of Awareness",
@@ -41,65 +41,124 @@ const blogPosts = [{
   excerpt: "Personality typology meets behavioral architecture.",
   image: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80"
 }];
-const categories = ["All", "Psychology", "Design", "Futurism", "Culture", "Insights", "Robotics", "Augmented Reality", "Biotechnical", "Neurotechnology", "Wearables", "Hydro-Architectures", "Ethics", "Behavioral Science", "Human Systems", "Environmental Intelligence", "Aesthetics of Consciousness"];
+const categoryGroups = {
+  "Mind & Behavior": ["Psychology", "Behavioral Science", "Aesthetics of Consciousness", "Human Systems", "Environmental Intelligence"],
+  "Technology & Interfaces": ["Robotics", "Neurotechnology", "Wearables", "Augmented Reality", "Biotechnical", "Hydro-Architectures"],
+  "Society & Design": ["Culture", "Insights", "Ethics", "Futurism", "Design"]
+};
+
+const archivePoints = [
+  "Summaries from Integration Labs",
+  "Field reports from retreats",
+  "Systems diagrams and conceptual models",
+  "Tech reviews from robotics, XR, neurotech, wearables",
+  "Ethical frameworks and governance reflections",
+  "Psychological and behavioral insights",
+  "Interviews with innovators, thinkers, and designers",
+  "Solar-punk forecasts and long-term civilization scenarios"
+];
 export default function Blog() {
   return <div className="min-h-screen">
       <Navigation />
       
-      {/* Hero */}
+      {/* Hero Statement */}
       <section className="pt-32 pb-16 bg-gradient-to-b from-secondary/30 to-background">
         <div className="container mx-auto px-6">
           <div className="max-w-4xl mx-auto text-center space-y-6">
             <h1 className="font-serif text-5xl md:text-6xl font-bold">
               <span className="text-gradient">Futureform</span>
             </h1>
-            <p className="text-muted-foreground text-center text-lg">Exploring emerging intelligence, design, and technology to architect a more conscious future.</p>
+            <p className="text-xl text-foreground/90 max-w-3xl mx-auto">
+              Exploring emerging intelligence, design, and technology to architect a more conscious future.
+            </p>
             
             {/* Search */}
             <div className="relative max-w-xl mx-auto mt-8">
               <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-muted-foreground w-5 h-5" />
-              <Input placeholder="Find topics on mind, systems, and future design..." className="pl-12 py-6 rounded-full" />
+              <Input placeholder="Search articles, insights, and research..." className="pl-12 py-6 rounded-full" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* What Futureform Is */}
+      <section className="py-16 bg-background">
+        <div className="container mx-auto px-6">
+          <div className="max-w-4xl mx-auto text-center space-y-6">
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
+              <BookOpen className="w-8 h-8 text-primary" />
+            </div>
+            <p className="text-lg text-foreground/80 leading-relaxed">
+              <strong className="text-foreground">Futureform is the editorial arm of Mindsphere.</strong> It blends psychology, neuroscience, relational intelligence, and design thinking to track emerging technologies, robotics, AI, wearables, energy shifts, ecological design, and governance evolution. We analyze societal patterns and emotional/behavioral dynamics through a future-intelligent lens, publishing initiatives, essays, documentation reports, and cultural commentary that bridge MIT Technology Review, Aeon, and MoMA R&D—infused with the emotional literacy of Brené Brown and relational clarity of Esther Perel.
+            </p>
+          </div>
+        </div>
+      </section>
+      
+      {/* Topic Categories */}
+      <section className="py-16 bg-gradient-to-b from-background to-secondary/20">
+        <div className="container mx-auto px-6">
+          <div className="max-w-6xl mx-auto">
+            <h2 className="text-3xl font-serif font-bold text-center mb-12">
+              Explore by Category
+            </h2>
+            
+            <div className="space-y-8">
+              {Object.entries(categoryGroups).map(([groupName, categories]) => (
+                <div key={groupName} className="space-y-4">
+                  <h3 className="text-xl font-semibold text-primary flex items-center gap-2">
+                    {groupName === "Mind & Behavior" && <Brain className="w-5 h-5" />}
+                    {groupName === "Technology & Interfaces" && <Cpu className="w-5 h-5" />}
+                    {groupName === "Society & Design" && <Users className="w-5 h-5" />}
+                    {groupName}
+                  </h3>
+                  <div className="flex flex-wrap gap-3">
+                    {categories.map(category => (
+                      <Button 
+                        key={category} 
+                        variant="outline" 
+                        size="sm" 
+                        className="rounded-full hover:bg-primary hover:text-primary-foreground transition-colors"
+                      >
+                        {category}
+                      </Button>
+                    ))}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
       
-      {/* Categories */}
-      <section className="py-8 border-b border-border/50">
+      {/* Featured Spotlight */}
+      <section className="py-16 bg-gradient-to-b from-secondary/20 to-background">
         <div className="container mx-auto px-6">
-          <div className="flex flex-wrap justify-center gap-3">
-            {categories.map(category => <Button key={category} variant={category === "All" ? "default" : "outline"} size="sm" className="rounded-full">
-                {category}
-              </Button>)}
-          </div>
-        </div>
-      </section>
-      
-      {/* Featured Article */}
-      <section className="py-16 bg-gradient-to-b from-background to-secondary/30">
-        <div className="container mx-auto px-6">
-          <div className="max-w-5xl mx-auto">
+          <div className="max-w-5xl mx-auto space-y-8">
+            <div className="text-center">
+              <h2 className="text-3xl font-serif font-bold mb-2">Featured Spotlight</h2>
+              <p className="text-muted-foreground">High-impact pieces defining Mindsphere's positioning</p>
+            </div>
+            
             <Card className="overflow-hidden glass-effect border-primary/20 hover:shadow-2xl transition-all duration-500">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
                 <div className="relative h-64 md:h-auto">
-                  <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800&q=80" alt="Featured article" className="absolute inset-0 w-full h-full object-cover" />
+                  <img src={blogPosts[0].image} alt={blogPosts[0].title} className="w-full h-full object-cover" />
                   <div className="absolute top-4 left-4">
-                    <span className="px-3 py-1 rounded-full bg-primary text-primary-foreground text-xs font-medium">
+                    <span className="bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-medium">
                       Featured
                     </span>
                   </div>
                 </div>
-                <div className="p-8 md:p-12 flex flex-col justify-center space-y-4">
-                  <span className="text-sm font-medium text-accent">Psychology</span>
-                  <h2 className="font-serif text-3xl font-bold">
-                    The Architecture of Awareness
-                  </h2>
-                  <p className="text-muted-foreground leading-relaxed">
-                    How consciousness emerges through the interplay of regulation, attachment, 
-                    and neural patterning. An exploration of the systems that shape human experience.
-                  </p>
-                  <Button variant="outline" size="sm" className="rounded-full w-fit">
+                <div className="p-8 flex flex-col justify-center space-y-4">
+                  <span className="text-primary font-medium text-sm uppercase tracking-wide">
+                    {blogPosts[0].category}
+                  </span>
+                  <h3 className="font-serif text-3xl font-bold">{blogPosts[0].title}</h3>
+                  <p className="text-muted-foreground text-lg">{blogPosts[0].excerpt}</p>
+                  <Button className="w-fit group">
                     Read Article
+                    <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </Button>
                 </div>
               </div>
@@ -108,51 +167,114 @@ export default function Blog() {
         </div>
       </section>
       
-      {/* Blog Grid */}
-      <section className="py-16">
+      {/* Futureform as Think-Tank Archive */}
+      <section className="py-16 bg-gradient-to-b from-background to-secondary/30">
         <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-            {blogPosts.map((post, index) => <Card key={post.id} className="overflow-hidden glass-effect border-primary/20 hover:shadow-xl transition-all duration-500 animate-fade-up" style={{
-            animationDelay: `${index * 0.1}s`
-          }}>
-                <div className="relative h-48 overflow-hidden">
-                  <img src={post.image} alt={post.title} className="w-full h-full object-cover transition-transform duration-500 hover:scale-110" />
-                </div>
-                <div className="p-6 space-y-3">
-                  <span className="text-xs font-medium text-accent">{post.category}</span>
-                  <h3 className="font-serif text-xl font-semibold line-clamp-2">
-                    {post.title}
-                  </h3>
-                  <p className="text-sm text-muted-foreground line-clamp-2">
-                    {post.excerpt}
-                  </p>
-                  <Button variant="ghost" size="sm" className="text-primary hover:text-primary-glow p-0">
-                    Read more →
-                  </Button>
-                </div>
-              </Card>)}
-          </div>
-        </div>
-      </section>
-      
-      {/* Subscribe */}
-      <section className="py-24 bg-gradient-to-b from-background to-secondary/30">
-        <div className="container mx-auto px-6">
-          <div className="max-w-3xl mx-auto">
-            <Card className="p-12 glass-effect border-primary/20 text-center space-y-6">
-              <h2 className="font-serif text-3xl md:text-4xl font-bold">
-                Join the Dialogue
+          <div className="max-w-5xl mx-auto space-y-8">
+            <div className="text-center space-y-4">
+              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
+                <FileText className="w-8 h-8 text-primary" />
+              </div>
+              <h2 className="text-3xl font-serif font-bold">
+                The Intellectual Backbone
               </h2>
-              <p className="text-xl text-muted-foreground">
-                Receive updates on the evolution of consciousness and design.
+              <p className="text-lg text-foreground/80 max-w-3xl mx-auto">
+                Futureform captures, documents, and translates Mindsphere's experiments into public insight.
               </p>
-              <div className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto mt-6">
-                <Input placeholder="Your email" type="email" className="rounded-full" />
-                <Button className="rounded-full whitespace-nowrap">
-                  Subscribe
-                </Button>
-              </div>
-            </Card>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
+              {archivePoints.map((point, index) => (
+                <div key={index} className="flex items-start gap-3 p-4 rounded-lg bg-background/50 backdrop-blur-sm border border-border/50">
+                  <ArrowRight className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+                  <span className="text-foreground/90">{point}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Recent Articles */}
+      <section className="py-16 bg-background">
+        <div className="container mx-auto px-6">
+          <div className="max-w-6xl mx-auto">
+            <h2 className="text-3xl font-serif font-bold mb-8">Recent Articles</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {blogPosts.slice(1).map(post => (
+                <Card key={post.id} className="overflow-hidden glass-effect hover:shadow-xl transition-all duration-300 group">
+                  <div className="relative h-48 overflow-hidden">
+                    <img 
+                      src={post.image} 
+                      alt={post.title} 
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                    />
+                  </div>
+                  <div className="p-6 space-y-3">
+                    <span className="text-primary font-medium text-sm uppercase tracking-wide">
+                      {post.category}
+                    </span>
+                    <h3 className="font-serif text-xl font-bold">{post.title}</h3>
+                    <p className="text-muted-foreground">{post.excerpt}</p>
+                    <Button variant="ghost" className="p-0 h-auto font-medium text-primary hover:text-primary/80">
+                      Read More →
+                    </Button>
+                  </div>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* The Futureform Philosophy */}
+      <section className="py-16 bg-gradient-to-b from-background to-secondary/30">
+        <div className="container mx-auto px-6">
+          <div className="max-w-4xl mx-auto text-center space-y-6">
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
+              <Lightbulb className="w-8 h-8 text-primary" />
+            </div>
+            <h2 className="text-3xl font-serif font-bold">The Futureform Philosophy</h2>
+            <p className="text-xl font-serif italic text-primary">
+              Design is the mind's architecture. Awareness is its operating system.
+            </p>
+            <div className="text-left space-y-4 text-foreground/80 max-w-3xl mx-auto">
+              <p>
+                Mindsphere approaches knowledge through adaptive psychology, where emotional literacy and shame resilience are considered fundamental components of intelligence.
+              </p>
+              <p>
+                Relational intelligence informs every framework. Systems thinking guides all predictions and analysis. Ethics and design are inseparable.
+              </p>
+              <p>
+                Our goal is to shape a first-world, solar-punk civilization based on clarity, compassion, and technological fluency.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section className="py-20 bg-gradient-to-b from-secondary/30 to-background">
+        <div className="container mx-auto px-6">
+          <div className="max-w-4xl mx-auto text-center space-y-8">
+            <h2 className="text-4xl md:text-5xl font-serif font-bold">
+              Stay Ahead of the Future
+            </h2>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Join us in exploring the intersection of consciousness, technology, and human potential.
+            </p>
+            <div className="flex flex-wrap justify-center gap-4">
+              <Button size="lg" className="group">
+                Read the Latest
+                <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </Button>
+              <Button size="lg" variant="outline">
+                Explore Categories
+              </Button>
+              <Button size="lg" variant="outline">
+                Join the Network
+              </Button>
+            </div>
           </div>
         </div>
       </section>
