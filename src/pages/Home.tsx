@@ -5,6 +5,7 @@ import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { RegulationAudit } from "@/components/RegulationAudit";
 import { ToleranceGraphic } from "@/components/ToleranceGraphic";
+import { WavyBackground } from "@/components/WavyBackground";
 import { ArrowRight, Smartphone, Mountain, Users, BookOpen, ShieldCheck } from "lucide-react";
 
 const ecosystemTiles = [
@@ -32,7 +33,8 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background relative">
+      <WavyBackground />
       <Navigation />
       <RegulationAudit open={auditOpen} onOpenChange={setAuditOpen} />
 
