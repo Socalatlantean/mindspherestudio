@@ -97,6 +97,10 @@ export default {
           from: { opacity: "0", transform: "translateY(30px)" },
           to: { opacity: "1", transform: "translateY(0)" },
         },
+        pulseGlow: {
+          "0%, 100%": { boxShadow: "0 0 20px hsla(185, 75%, 45%, 0.1)" },
+          "50%": { boxShadow: "0 0 40px hsla(185, 75%, 45%, 0.25)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -104,6 +108,7 @@ export default {
         float: "float 6s ease-in-out infinite",
         breathe: "breathe 4s ease-in-out infinite",
         "fade-up": "fadeUp 0.8s ease-out forwards",
+        "pulse-glow": "pulseGlow 3s ease-in-out infinite",
       },
     },
   },
