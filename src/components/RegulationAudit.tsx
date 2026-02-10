@@ -7,38 +7,49 @@ import { ArrowRight, ArrowLeft, Shield } from "lucide-react";
 const questions = [
   {
     id: 1,
-    text: "How often do you feel mentally scattered despite high capability?",
-    options: ["Rarely", "Sometimes", "Often", "Almost always"],
+    text: "When someone disrespects you unexpectedly, what is your first internal \"spark\"?",
+    options: [
+      "I get hot or angry immediately",
+      "I go cold and shut down",
+      "I feel the hook, but I can pause",
+    ],
   },
   {
     id: 2,
-    text: "Under stress, do you default to over-control, shutdown, or distraction?",
-    options: ["Over-control", "Shutdown", "Distraction", "I'm not sure"],
+    text: "How much of your daily life feels like Automatic Pilot?",
+    options: [
+      "Almost all of it—emails and alerts run me",
+      "Half and half—I get moments of clarity",
+      "I architect my day intentionally",
+    ],
   },
   {
     id: 3,
-    text: "How much of your daily attention feels consciously directed?",
-    options: ["Most of it", "About half", "Very little", "I haven't considered this"],
-  },
-  {
-    id: 4,
-    text: "Do you feel informed—or overwhelmed—by information?",
-    options: ["Informed", "Mostly informed", "Often overwhelmed", "Constantly overwhelmed"],
-  },
-  {
-    id: 5,
-    text: "Are you currently optimizing performance or restoring coherence?",
-    options: ["Optimizing", "Restoring", "Both", "Neither—I'm surviving"],
+    text: "If we looked at your \"Secret Life\"—the thoughts you don't share—would it match your public self?",
+    options: [
+      "Not at all",
+      "Mostly, but I hide the messy parts",
+      "Fully aligned",
+    ],
   },
 ];
 
 const getResult = (answers: number[]) => {
   const avg = answers.reduce((a, b) => a + b, 0) / answers.length;
-  if (avg <= 1)
-    return "Your baseline suggests strong self-regulation. Mindsphere can help you refine precision and expand your window of tolerance further.";
-  if (avg <= 2)
-    return "You show a mixed regulation profile—functional but with gaps under pressure. Mindsphere's system is built for exactly this transition point.";
-  return "Your nervous system is signaling a need for recalibration. Mindsphere's architecture is designed to restore coherence before optimizing performance.";
+  if (avg >= 2)
+    return {
+      status: "Integrated Window of Tolerance",
+      body: "Your system shows signs of intentional regulation. You're operating with awareness. Mindsphere can help you expand precision and deepen sovereignty.",
+    };
+  if (avg >= 1)
+    return {
+      status: "Mixed Regulation Profile",
+      body: "Your system toggles between clarity and reactivity. Automatic Pilot is partially active. Mindsphere is built for exactly this transition point.",
+    };
+  return {
+    status: "Narrow Window of Tolerance",
+    body: "Your system is currently vulnerable to reactivity and external manipulation. Automatic Pilot is active. Mindsphere's architecture is designed to restore coherence before optimizing performance.",
+  };
 };
 
 interface Props {
@@ -47,7 +58,7 @@ interface Props {
 }
 
 export const RegulationAudit = ({ open, onOpenChange }: Props) => {
-  const [step, setStep] = useState(0); // 0-4 = questions, 5 = result, 6 = email
+  const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -60,7 +71,7 @@ export const RegulationAudit = ({ open, onOpenChange }: Props) => {
 
   const next = () => {
     if (step < questions.length - 1) setStep(step + 1);
-    else setStep(questions.length); // go to result
+    else setStep(questions.length);
   };
 
   const prev = () => {
@@ -69,9 +80,7 @@ export const RegulationAudit = ({ open, onOpenChange }: Props) => {
 
   const handleSubmitEmail = (e: React.FormEvent) => {
     e.preventDefault();
-    if (email.trim()) {
-      setSubmitted(true);
-    }
+    if (email.trim()) setSubmitted(true);
   };
 
   const reset = () => {
@@ -81,19 +90,20 @@ export const RegulationAudit = ({ open, onOpenChange }: Props) => {
     setSubmitted(false);
   };
 
-  const handleOpenChange = (open: boolean) => {
-    if (!open) reset();
-    onOpenChange(open);
+  const handleOpenChange = (v: boolean) => {
+    if (!v) reset();
+    onOpenChange(v);
   };
 
   const isQuestion = step < questions.length;
   const isResult = step === questions.length;
+  const result = isResult ? getResult(answers) : null;
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="max-w-lg p-0 overflow-hidden border-border/50">
+      <DialogContent className="max-w-lg p-0 overflow-hidden border-border/30 glass-card bg-card/80">
         {/* Progress bar */}
-        <div className="h-1 bg-muted">
+        <div className="h-0.5 bg-muted">
           <div
             className="h-full bg-primary transition-all duration-500"
             style={{ width: `${((step + 1) / (questions.length + 1)) * 100}%` }}
@@ -105,9 +115,9 @@ export const RegulationAudit = ({ open, onOpenChange }: Props) => {
             <>
               <DialogHeader className="mb-8">
                 <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-2">
-                  Question {step + 1} of {questions.length}
+                  System Check {step + 1} of {questions.length}
                 </p>
-                <DialogTitle className="font-serif text-xl font-semibold leading-relaxed">
+                <DialogTitle className="font-serif text-xl font-semibold leading-relaxed text-foreground">
                   {questions[step].text}
                 </DialogTitle>
               </DialogHeader>
@@ -119,8 +129,8 @@ export const RegulationAudit = ({ open, onOpenChange }: Props) => {
                     onClick={() => handleAnswer(i)}
                     className={`w-full text-left px-5 py-4 rounded-lg border transition-all duration-200 text-sm ${
                       answers[step] === i
-                        ? "border-primary bg-primary/5 text-foreground"
-                        : "border-border/50 hover:border-primary/30 text-muted-foreground hover:text-foreground"
+                        ? "border-primary/60 bg-primary/10 text-foreground glow-border"
+                        : "border-border/30 hover:border-primary/30 text-muted-foreground hover:text-foreground"
                     }`}
                   >
                     {option}
@@ -129,20 +139,10 @@ export const RegulationAudit = ({ open, onOpenChange }: Props) => {
               </div>
 
               <div className="flex justify-between items-center">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={prev}
-                  disabled={step === 0}
-                  className="text-muted-foreground"
-                >
+                <Button variant="ghost" size="sm" onClick={prev} disabled={step === 0} className="text-muted-foreground">
                   <ArrowLeft className="w-4 h-4 mr-1" /> Back
                 </Button>
-                <Button
-                  size="sm"
-                  onClick={next}
-                  disabled={answers[step] === undefined}
-                >
+                <Button size="sm" onClick={next} disabled={answers[step] === undefined}>
                   {step === questions.length - 1 ? "See Result" : "Next"}
                   <ArrowRight className="w-4 h-4 ml-1" />
                 </Button>
@@ -150,21 +150,24 @@ export const RegulationAudit = ({ open, onOpenChange }: Props) => {
             </>
           )}
 
-          {isResult && !submitted && (
+          {isResult && !submitted && result && (
             <div className="space-y-8">
               <div>
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-6">
-                  <Shield className="w-6 h-6 text-primary" />
+                {/* Glowing tolerance map */}
+                <div className="w-full h-24 rounded-xl bg-gradient-to-r from-primary/5 via-primary/15 to-primary/5 border border-primary/20 flex items-center justify-center mb-6 animate-pulse-glow">
+                  <div className="text-center">
+                    <p className="text-[10px] uppercase tracking-[0.25em] text-primary/60 mb-1">System Status</p>
+                    <p className="text-sm font-medium text-primary">{result.status}</p>
+                  </div>
                 </div>
-                <h3 className="font-serif text-2xl font-bold mb-4">Your Regulation Baseline</h3>
-                <p className="text-muted-foreground leading-relaxed">
-                  {getResult(answers)}
+                <p className="text-muted-foreground leading-relaxed text-sm">
+                  {result.body}
                 </p>
               </div>
 
               <form onSubmit={handleSubmitEmail} className="space-y-4">
                 <p className="text-sm text-muted-foreground">
-                  Join the Sovereign Waitlist to track your profile over time.
+                  Begin Stage 1: The Tactical Baseline
                 </p>
                 <Input
                   type="email"
@@ -172,10 +175,10 @@ export const RegulationAudit = ({ open, onOpenChange }: Props) => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="bg-background"
+                  className="bg-background/50 border-border/30"
                 />
                 <label className="flex items-start gap-2 text-xs text-muted-foreground">
-                  <input type="checkbox" required className="mt-0.5" />
+                  <input type="checkbox" required className="mt-0.5 accent-primary" />
                   I consent to Mindsphere storing my email and audit data securely.
                 </label>
                 <Button type="submit" className="w-full">
@@ -187,14 +190,14 @@ export const RegulationAudit = ({ open, onOpenChange }: Props) => {
 
           {isResult && submitted && (
             <div className="text-center space-y-6 py-8">
-              <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
+              <div className="w-16 h-16 rounded-full bg-primary/10 glow-border flex items-center justify-center mx-auto">
                 <Shield className="w-8 h-8 text-primary" />
               </div>
-              <h3 className="font-serif text-2xl font-bold">You're on the list.</h3>
+              <h3 className="font-serif text-2xl font-bold text-foreground">You're on the list.</h3>
               <p className="text-muted-foreground text-sm max-w-sm mx-auto">
                 Your regulation profile has been recorded. We'll be in touch as the system evolves.
               </p>
-              <Button variant="outline" onClick={() => handleOpenChange(false)}>
+              <Button variant="outline" onClick={() => handleOpenChange(false)} className="border-border/30">
                 Close
               </Button>
             </div>
