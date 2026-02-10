@@ -17,7 +17,7 @@ export const Navigation = () => {
   const isActive = (path: string) => location.pathname === path;
   
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 glass-effect border-b border-border/50">
+    <nav className="fixed top-0 left-0 right-0 z-50 glass-effect border-b border-border/60">
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           <Link to="/" className="font-serif text-2xl font-semibold tracking-tight text-gradient">
@@ -39,14 +39,14 @@ export const Navigation = () => {
                 {link.name}
               </Link>
             ))}
-            <Button variant="outline" size="sm" className="rounded-full">
+            <Button variant="outline" size="sm" className="rounded-full border-primary/20 text-primary hover:bg-primary/5">
               Join Network
             </Button>
           </div>
           
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden"
+            className="md:hidden text-foreground"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle menu"
           >
@@ -71,7 +71,7 @@ export const Navigation = () => {
                 {link.name}
               </Link>
             ))}
-            <Button variant="outline" size="sm" className="w-full rounded-full">
+            <Button variant="outline" size="sm" className="w-full rounded-full border-primary/20 text-primary">
               Join Network
             </Button>
           </div>
