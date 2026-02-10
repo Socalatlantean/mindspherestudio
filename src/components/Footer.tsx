@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 export const Footer = () => {
   return (
-    <footer className="border-t border-border/30">
+    <footer className="border-t border-border/60">
       <div className="container mx-auto px-6 py-12">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <Link to="/" className="font-serif text-xl font-semibold text-gradient">
@@ -18,8 +18,8 @@ export const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-8 pt-6 border-t border-border/20 text-center text-xs text-muted-foreground/60">
-          <p>&copy; {new Date().getFullYear()} Mindsphere. Architecture of consciousness.</p>
+        <div className="mt-8 pt-6 border-t border-border/40 text-center text-xs text-muted-foreground/60">
+          <p>&copy; {new Date().getFullYear()} Mindsphere. A future civic institution for human clarity.</p>
         </div>
       </div>
     </footer>

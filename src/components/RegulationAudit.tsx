@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { ArrowRight, ArrowLeft, Shield } from "lucide-react";
+import { ArrowRight, ArrowLeft, Leaf } from "lucide-react";
 
 const questions = [
   {
@@ -101,7 +101,7 @@ export const RegulationAudit = ({ open, onOpenChange }: Props) => {
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="max-w-lg p-0 overflow-hidden border-border/30 glass-card bg-card/80">
+      <DialogContent className="max-w-lg p-0 overflow-hidden border-border glass-card bg-popover/90">
         {/* Progress bar */}
         <div className="h-0.5 bg-muted">
           <div
@@ -129,8 +129,8 @@ export const RegulationAudit = ({ open, onOpenChange }: Props) => {
                     onClick={() => handleAnswer(i)}
                     className={`w-full text-left px-5 py-4 rounded-lg border transition-all duration-200 text-sm ${
                       answers[step] === i
-                        ? "border-primary/60 bg-primary/10 text-foreground glow-border"
-                        : "border-border/30 hover:border-primary/30 text-muted-foreground hover:text-foreground"
+                        ? "border-primary/50 bg-primary/8 text-foreground shadow-sm"
+                        : "border-border hover:border-primary/30 text-muted-foreground hover:text-foreground"
                     }`}
                   >
                     {option}
@@ -153,8 +153,7 @@ export const RegulationAudit = ({ open, onOpenChange }: Props) => {
           {isResult && !submitted && result && (
             <div className="space-y-8">
               <div>
-                {/* Glowing tolerance map */}
-                <div className="w-full h-24 rounded-xl bg-gradient-to-r from-primary/5 via-primary/15 to-primary/5 border border-primary/20 flex items-center justify-center mb-6 animate-pulse-glow">
+                <div className="w-full h-24 rounded-xl bg-gradient-to-r from-primary/5 via-primary/10 to-gold/5 border border-primary/15 flex items-center justify-center mb-6 animate-pulse-glow">
                   <div className="text-center">
                     <p className="text-[10px] uppercase tracking-[0.25em] text-primary/60 mb-1">System Status</p>
                     <p className="text-sm font-medium text-primary">{result.status}</p>
@@ -175,7 +174,7 @@ export const RegulationAudit = ({ open, onOpenChange }: Props) => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="bg-background/50 border-border/30"
+                  className="bg-background/50 border-border"
                 />
                 <label className="flex items-start gap-2 text-xs text-muted-foreground">
                   <input type="checkbox" required className="mt-0.5 accent-primary" />
@@ -190,14 +189,14 @@ export const RegulationAudit = ({ open, onOpenChange }: Props) => {
 
           {isResult && submitted && (
             <div className="text-center space-y-6 py-8">
-              <div className="w-16 h-16 rounded-full bg-primary/10 glow-border flex items-center justify-center mx-auto">
-                <Shield className="w-8 h-8 text-primary" />
+              <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto shadow-sm">
+                <Leaf className="w-8 h-8 text-primary" />
               </div>
               <h3 className="font-serif text-2xl font-bold text-foreground">You're on the list.</h3>
               <p className="text-muted-foreground text-sm max-w-sm mx-auto">
                 Your regulation profile has been recorded. We'll be in touch as the system evolves.
               </p>
-              <Button variant="outline" onClick={() => handleOpenChange(false)} className="border-border/30">
+              <Button variant="outline" onClick={() => handleOpenChange(false)} className="border-border">
                 Close
               </Button>
             </div>
