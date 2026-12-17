@@ -33,23 +33,23 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-background relative">
+    <div className="min-h-screen bg-background relative spectral-home">
       <WavyBackground />
       <Navigation />
       <RegulationAudit open={auditOpen} onOpenChange={setAuditOpen} />
 
       {/* ─── HERO ─── */}
-      <section className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+      <section className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden spectral-hero">
         {/* Ambient organic orbs */}
         <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-primary/5 blur-3xl pointer-events-none" />
         <div className="absolute bottom-1/3 right-1/4 w-80 h-80 rounded-full bg-gold/5 blur-3xl pointer-events-none" />
         <div className="absolute top-1/2 right-1/3 w-64 h-64 rounded-full bg-teal/4 blur-3xl pointer-events-none" />
 
         <div className="container relative z-10 mx-auto px-6">
-          <div className="max-w-4xl mx-auto text-center space-y-10">
-            <div className="space-y-6 animate-fade-up">
+          <div className="max-w-6xl mx-auto spectral-hero-layout">
+            <div className="space-y-6 animate-fade-up spectral-copy">
               <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight text-foreground">
-                Mindsphere
+                Humanity, reimagined.
               </h1>
               <p className="font-serif text-xl sm:text-2xl md:text-3xl text-foreground/80 max-w-3xl mx-auto leading-relaxed">
                 A future-facing system for human clarity, coherence, and intelligence.
@@ -77,7 +77,8 @@ export default function Home() {
               </Button>
             </div>
 
-            <div className="animate-fade-up pt-8" style={{ animationDelay: "0.4s" }}>
+            <div className="spectral-art" aria-hidden="true"><div className="spectral-orb"><i/><i/><i/></div></div>
+            <div className="animate-fade-up pt-8 spectral-instrument" style={{ animationDelay: "0.4s" }}>
               <ToleranceGraphic />
             </div>
           </div>
