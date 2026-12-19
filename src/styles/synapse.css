@@ -1,0 +1,244 @@
+/* Mindsphere — Synapse. Scoped to the Home page (.synapse); other pages keep the global tokens. */
+.synapse {
+  --syn-ink: 216 22% 4.5%;
+  --syn-night: 214 19% 7.3%;
+  --syn-void: 226 48% 5.3%;
+  --syn-text: 48 12% 91.6%;
+  --syn-pearl: 210 21% 94.5%;
+  --syn-ice: 207 48% 87.3%;
+  --syn-mist: 209 38% 89.2%;
+  --syn-rose: 214 24% 82.9%;
+  --syn-sage: 105 12% 68.2%;
+  --syn-white: 0 0% 100%;
+  --syn-black: 0 0% 0%;
+
+  --ink: hsl(var(--syn-ink));
+  --text: hsl(var(--syn-text));
+  --pearl: hsl(var(--syn-pearl));
+  --ice: hsl(var(--syn-ice));
+  --mist: hsl(var(--syn-mist));
+  --dim: hsl(var(--syn-text) / 0.66);
+  --faint: hsl(var(--syn-text) / 0.14);
+  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --sans: "Manrope", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  position: relative;
+  background: var(--ink);
+  color: var(--text);
+  font: 300 17px/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+html.synapse-page { scroll-behavior: smooth; }
+html.synapse-page body { background: hsl(216 22% 4.5%); }
+.synapse *, .synapse *::before, .synapse *::after { box-sizing: border-box; }
+.synapse a { color: inherit; text-decoration: none; }
+.synapse ::selection { background: hsl(var(--syn-rose)); color: var(--ink); }
+
+/* living layers */
+.synapse .field, .synapse .neurons { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; pointer-events: none; }
+.synapse .field { z-index: 0; background: radial-gradient(circle at 50% 26%, hsl(var(--syn-ice) / 0.16), transparent 42%), var(--ink); }
+.synapse .neurons { z-index: 2; }
+.synapse .cols { position: fixed; inset: 0; z-index: 1; pointer-events: none; display: grid; grid-template-columns: repeat(6, 1fr); padding: 0 clamp(20px, 4vw, 56px); }
+.synapse .cols i { border-left: 1px solid hsl(var(--syn-text) / 0.045); }
+.synapse .cols i:last-child { border-right: 1px solid hsl(var(--syn-text) / 0.045); }
+.synapse .grain { position: fixed; inset: -50%; z-index: 3; pointer-events: none; opacity: 0.075;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.synapse main, .synapse header, .synapse footer { position: relative; z-index: 4; }
+
+/* chrome */
+.synapse .mono { font: 400 11px/1.5 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; }
+.synapse header { z-index: 5; position: fixed; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 22px clamp(20px, 4vw, 56px) 34px; color: hsl(var(--syn-white)); background: linear-gradient(hsl(var(--syn-void) / 0.85), hsl(var(--syn-void) / 0)); transition: transform 0.7s var(--ease); }
+.synapse header.hide { transform: translateY(-100%); }
+.synapse .menu-btn { display: none; background: none; border: 1px solid hsl(var(--syn-white) / 0.25); color: hsl(var(--syn-white)); border-radius: 999px; padding: 9px 16px; cursor: pointer; }
+.synapse .sheet { position: fixed; inset: 0; z-index: 9; background: hsl(var(--syn-void) / 0.96); display: none; flex-direction: column; justify-content: center; padding: 0 28px; gap: 6px; }
+.synapse .sheet.open { display: flex; }
+.synapse .sheet a { font: 400 46px/1.15 var(--serif); }
+.synapse .sheet .menu-btn { display: inline-block; position: absolute; top: 22px; right: 20px; }
+.synapse .mark { font: 400 26px/1 var(--serif); letter-spacing: -0.01em; }
+.synapse nav { display: flex; gap: clamp(14px, 2.4vw, 34px); }
+.synapse nav a { opacity: 0.8; transition: opacity 0.4s; }
+.synapse nav a:hover { opacity: 1; }
+.synapse .progress { position: fixed; left: 0; top: 0; height: 1px; z-index: 6; background: var(--ice); width: 0; }
+
+/* type */
+.synapse .eyebrow { display: flex; align-items: center; gap: 14px; color: var(--dim); }
+.synapse .syn { width: 9px; height: 9px; border-radius: 50%; flex: none; position: relative; background: var(--pearl); box-shadow: 0 0 0 1px hsl(var(--syn-white) / 0.25), 0 0 16px 3px hsl(var(--syn-ice) / 0.4); transform: scale(0.4); opacity: 0.35; transition: transform 1.2s var(--ease), opacity 1.2s; }
+.synapse .syn::after { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 1px solid hsl(var(--syn-ice) / 0.7); opacity: 0; transform: scale(0.3); }
+.synapse .on .syn, .synapse .syn.on { transform: scale(1); opacity: 1; }
+.synapse .on .syn::after, .synapse .syn.on::after { animation: syn-fire 1.8s var(--ease) 0.2s 1; }
+@keyframes syn-fire { 0% { opacity: 1; transform: scale(0.3); } 100% { opacity: 0; transform: scale(2.6); } }
+.synapse h1, .synapse h2, .synapse h3 { font-family: var(--serif); font-weight: 400; margin: 0; letter-spacing: -0.015em; text-shadow: 0 0 30px hsl(var(--syn-void) / 0.55), 0 0 2px hsl(var(--syn-void) / 0.4); }
+.synapse h2 { font-size: clamp(44px, 6.4vw, 104px); line-height: 0.95; }
+.synapse h3 { font-size: clamp(28px, 2.6vw, 40px); line-height: 1.05; }
+.synapse em { font-style: italic; }
+.synapse .lede { font-size: clamp(17px, 1.35vw, 21px); color: var(--dim); max-width: 34em; text-shadow: 0 0 18px hsl(var(--syn-void) / 0.9); }
+.synapse .reveal .w { display: inline-block; opacity: 0; transform: translateY(0.6em); filter: blur(8px); transition: opacity 1.2s var(--ease), transform 1.4s var(--ease), filter 1.2s var(--ease); }
+.synapse .reveal.on .w { opacity: 1; transform: none; filter: none; }
+.synapse .fade { opacity: 0; transform: translateY(24px); transition: opacity 1.4s var(--ease) 0.25s, transform 1.6s var(--ease) 0.25s; }
+.synapse .on .fade, .synapse .fade.on { opacity: 1; transform: none; }
+
+/* buttons */
+.synapse .btn { display: inline-flex; align-items: center; gap: 12px; padding: 15px 24px; border: 0; border-radius: 999px; font: 500 14px/1 var(--sans); letter-spacing: 0.01em; position: relative; isolation: isolate; cursor: pointer; }
+.synapse .btn, .synapse .btn.fade { transition: transform 0.6s var(--ease), opacity 1.4s var(--ease) 0.25s, background 0.4s; }
+.synapse .btn:hover { transform: translateY(-2px); }
+.synapse .btn.prime { color: var(--ink); background: var(--pearl); box-shadow: inset 0 -1px 0 hsl(var(--syn-black) / 0.12), 0 10px 30px -12px hsl(var(--syn-ice) / 0.45); }
+.synapse .btn.prime:hover { background: hsl(var(--syn-white)); }
+.synapse .btn.ghost { color: var(--text); border: 1px solid hsl(var(--syn-white) / 0.22); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); background: hsl(var(--syn-void) / 0.45); }
+.synapse .btn .arr { font-family: var(--mono); font-size: 12px; }
+.synapse .btn:focus-visible, .synapse nav a:focus-visible, .synapse .wl-input:focus-visible, .synapse .menu-btn:focus-visible { outline: 1px solid hsl(var(--syn-sage)); outline-offset: 4px; }
+
+/* layout */
+.synapse section { position: relative; padding: clamp(80px, 11vh, 140px) clamp(20px, 6vw, 96px); }
+.synapse .wrap { max-width: 1320px; margin: 0 auto; }
+.synapse .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(30px, 6vw, 110px); align-items: start; }
+.synapse .offset { padding-left: clamp(0px, 24vw, 380px); }
+
+/* hero */
+.synapse .hero { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: clamp(40px, 7vh, 80px); }
+.synapse .word { position: absolute; left: 0; right: 0; top: 41%; transform: translateY(-54%); text-align: center; font: 400 clamp(84px, 19vw, 330px)/0.8 var(--serif); letter-spacing: -0.045em;
+  background: linear-gradient(180deg, hsl(48 19% 94.7%) 20%, hsl(213 17% 87%) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; opacity: 0; filter: blur(18px); transition: opacity 2.4s var(--ease) 0.3s, filter 2.6s var(--ease) 0.3s; }
+.synapse.ready .word { opacity: 0.94; filter: drop-shadow(0 0 40px hsl(var(--syn-ice) / 0.18)); }
+.synapse .word i { font-style: italic; }
+.synapse .hero-foot { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; align-items: end; }
+.synapse .hero .lede { color: hsl(260 35% 93% / 0.8); margin: 18px 0 28px; }
+.synapse .hero h1 { font-size: clamp(26px, 2.5vw, 40px); line-height: 1.12; max-width: 18em; }
+.synapse .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.synapse .coord { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; color: var(--dim); text-align: right; }
+.synapse .scrollcue { display: flex; align-items: center; gap: 10px; }
+.synapse .scrollcue span { width: 1px; height: 38px; background: linear-gradient(var(--text), transparent); animation: syn-cue 2.6s var(--ease) infinite; transform-origin: top; }
+@keyframes syn-cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+.synapse .hero-geo { left: 50%; top: 34%; width: min(104vmin, 1020px); margin-left: calc(min(104vmin, 1020px) / -2); margin-top: calc(min(104vmin, 1020px) / -2); opacity: 0.32; }
+
+/* instrument geometry */
+.synapse .geo { position: absolute; pointer-events: none; color: var(--ice); overflow: visible; }
+.synapse .geo path, .synapse .geo circle, .synapse .geo line { fill: none; stroke: currentColor; stroke-width: 0.7; vector-effect: non-scaling-stroke; stroke-dasharray: var(--len, 2000); stroke-dashoffset: var(--len, 2000); transition: stroke-dashoffset 4.5s var(--ease); }
+.synapse .on .geo path, .synapse .on .geo circle, .synapse .on .geo line, .synapse .geo.on path, .synapse .geo.on circle, .synapse .geo.on line { stroke-dashoffset: 0; }
+.synapse .geo .ring-a { animation: syn-spin 220s linear infinite; transform-origin: 0 0; }
+.synapse .geo .inscr { fill: currentColor; stroke: none; font: 400 3.4px var(--mono); letter-spacing: 0.8px; opacity: 0; transition: opacity 3s var(--ease) 1.5s; }
+.synapse .on .geo .inscr, .synapse .geo.on .inscr { opacity: 0.9; }
+.synapse .geo .faint { opacity: 0.45; }
+.synapse .geo .hair { opacity: 0.25; }
+@keyframes syn-spin { to { transform: rotate(360deg); } }
+
+/* spectrum */
+.synapse .spectrum { margin-top: 40px; position: relative; }
+.synapse .spectrum .bands { inset: clamp(26px, 3vw, 44px); }
+.synapse .spectrum canvas { display: block; width: 100%; height: clamp(240px, 34vh, 360px); }
+.synapse .bands { position: absolute; inset: 0; display: grid; grid-template-rows: 1fr 1.1fr 1fr; pointer-events: none; }
+.synapse .bands div { display: flex; align-items: center; padding-left: 4px; color: var(--dim); }
+.synapse .bands div:nth-child(2) { color: var(--text); border-top: 1px dashed var(--faint); border-bottom: 1px dashed var(--faint); background: hsl(var(--syn-ice) / 0.05); }
+
+/* concepts */
+.synapse .concepts { margin-top: clamp(50px, 7vh, 90px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2vw, 28px); }
+.synapse .concept { position: relative; }
+.synapse .concept .n { color: var(--ice); margin-bottom: 22px; display: flex; align-items: center; gap: 12px; }
+.synapse .concept p { color: var(--dim); margin: 12px 0 0; max-width: 24em; }
+
+/* system check */
+.synapse .check { position: relative; border-radius: 34px; padding: clamp(40px, 6vw, 90px); overflow: visible;
+  background: linear-gradient(160deg, hsl(var(--syn-white) / 0.07), hsl(var(--syn-white) / 0.02) 60%), hsl(var(--syn-night) / 0.5);
+  border: 1px solid hsl(var(--syn-white) / 0.09); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+.synapse .check .stage { color: var(--ice); }
+.synapse .check h2 { max-width: 12em; margin: 22px 0 26px; }
+.synapse .check .geo { right: -4%; top: 50%; width: min(46%, 520px); transform: translateY(-50%); opacity: 0.35; }
+.synapse .check .lede { max-width: 28em; margin-bottom: 34px; }
+
+/* sovereignty */
+.synapse .sov { text-align: center; }
+.synapse .sov h2 { max-width: 13em; margin: 26px auto 26px; }
+.synapse .sov .lede { margin: 0 auto 46px; }
+.synapse .trio { display: flex; justify-content: center; gap: clamp(18px, 5vw, 90px); margin: 56px 0 48px; flex-wrap: wrap; }
+.synapse .trio .t { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.synapse .mesh { width: clamp(110px, 12vw, 170px); aspect-ratio: 1; color: var(--mist); }
+.synapse .mesh ellipse, .synapse .mesh circle { fill: none; stroke: currentColor; stroke-width: 0.5; opacity: 0.55; }
+.synapse .waitlist { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; max-width: 560px; margin: 0 auto; }
+.synapse .wl-input { flex: 1 1 230px; min-width: 0; padding: 15px 22px; border-radius: 999px; border: 1px solid hsl(var(--syn-white) / 0.22); background: hsl(var(--syn-void) / 0.45); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--text); font: 400 14px/1 var(--sans); }
+.synapse .wl-input::placeholder { color: hsl(var(--syn-text) / 0.45); }
+.synapse .wl-done { color: var(--ice); margin: 0 auto; max-width: 30em; font-size: 15px; }
+
+/* ecosystem: four identical frosted-glass spheres, each holding its own small light */
+.synapse .eco { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); margin-top: 70px; border-top: 1px solid var(--faint); }
+.synapse .orb { position: relative; border-left: 1px solid var(--faint); padding: 30px 22px 0; }
+.synapse .orb .idx { display: block; color: var(--dim); margin-bottom: 26px; }
+.synapse .node { width: clamp(96px, 8.5vw, 128px); aspect-ratio: 1; margin-bottom: 34px; position: relative; }
+.synapse .ball { position: absolute; inset: 0; border-radius: 50%; animation: syn-float 9s ease-in-out var(--delay, 0s) infinite;
+  background:
+    radial-gradient(circle at 31% 25%, hsl(var(--syn-white) / 0.85) 0, hsl(var(--syn-white) / 0) 8%),
+    radial-gradient(circle at 34% 28%, hsl(var(--syn-white) / 0.5), hsl(var(--syn-white) / 0.1) 30%, hsl(var(--syn-white) / 0.03) 62%, hsl(var(--syn-ice) / 0.1) 100%);
+  border: 1px solid hsl(var(--syn-white) / 0.16); -webkit-backdrop-filter: blur(14px) brightness(1.08); backdrop-filter: blur(14px) brightness(1.08);
+  box-shadow: inset 0 1.5px 2px hsl(var(--syn-white) / 0.3), inset 0 0 22px hsl(var(--syn-ice) / 0.1), inset 0 -18px 30px -18px hsl(var(--syn-ice) / 0.4), inset 10px 14px 26px -20px hsl(var(--syn-white) / 0.35), 0 30px 60px -30px hsl(var(--syn-black) / 0.8), 0 0 40px -14px hsl(var(--syn-ice) / 0.25); }
+/* refraction: light gathered on the far side of the sphere, and a thin fresnel rim */
+.synapse .ball::before { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 30% at 66% 80%, hsl(var(--syn-ice) / 0.32), hsl(var(--syn-ice) / 0) 70%),
+    radial-gradient(closest-side, hsl(var(--syn-white) / 0) 80%, hsl(var(--syn-white) / 0.13) 95%, hsl(var(--syn-white) / 0) 100%); }
+.synapse .ball::after { content: ""; position: absolute; left: 50%; top: 50%; width: var(--core, 14px); height: var(--core, 14px); margin: calc(var(--core, 14px) / -2); border-radius: 50%;
+  background: radial-gradient(circle, hsl(var(--syn-white)) 0, hsl(var(--syn-ice) / 0.9) 35%, hsl(var(--syn-ice) / 0) 70%); box-shadow: 0 0 calc(var(--core, 14px) * 2.2) calc(var(--core, 14px) * 0.3) hsl(var(--syn-ice) / 0.22); filter: blur(0.5px); animation: syn-pulse 5s ease-in-out var(--delay, 0s) infinite; }
+/* the light each sphere pools on the surface below it */
+.synapse .node-pool { position: absolute; left: 12%; right: 12%; bottom: -20px; height: 12px; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, hsl(var(--syn-ice) / 0.2), hsl(var(--syn-ice) / 0)); filter: blur(3px); animation: syn-pool 9s ease-in-out var(--delay, 0s) infinite; }
+@keyframes syn-pool { 0%, 100% { opacity: 1; transform: scaleX(1); } 50% { opacity: 0.55; transform: scaleX(0.82); } }
+@keyframes syn-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes syn-pulse { 0%, 100% { opacity: 0.75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.25); } }
+.synapse .orb h3 { display: flex; align-items: center; gap: 12px; }
+.synapse .orb p { color: var(--dim); margin: 12px 0 0; font-size: 15.5px; }
+
+/* closing */
+.synapse .close { min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-start; padding-top: 20vh; align-items: center; text-align: center; }
+.synapse .close h2 { font-size: clamp(52px, 8.4vw, 150px); max-width: 11em; }
+.synapse .close h2 em { color: var(--ice); }
+.synapse .close .cta { justify-content: center; margin-top: 46px; }
+.synapse footer { padding: 40px clamp(20px, 4vw, 56px) 34px; display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; border-top: 1px solid var(--faint); color: var(--dim); }
+.synapse footer nav { flex-wrap: wrap; }
+.synapse footer .mark { color: var(--text); display: block; }
+
+/* frosted glass: text sits on glass so the light never swallows it */
+.synapse .glass { position: relative; border-radius: 28px; padding: clamp(26px, 3vw, 44px); isolation: isolate;
+  background:
+    radial-gradient(120% 70% at 12% 0%, hsl(var(--syn-white) / 0.07), hsl(var(--syn-white) / 0) 60%),
+    linear-gradient(180deg, hsl(var(--syn-white) / 0.055), hsl(var(--syn-white) / 0.012) 58%, hsl(var(--syn-ice) / 0.028));
+  -webkit-backdrop-filter: blur(30px) saturate(125%) brightness(1.05); backdrop-filter: blur(30px) saturate(125%) brightness(1.05);
+  border: 1px solid hsl(var(--syn-white) / 0.07);
+  box-shadow: inset 0 1px 0 hsl(var(--syn-white) / 0.22), inset 0 0 0 1px hsl(var(--syn-white) / 0.02), inset 0 -30px 50px -40px hsl(var(--syn-ice) / 0.16),
+    0 1px 0 hsl(var(--syn-black) / 0.5), 0 14px 28px -18px hsl(var(--syn-black) / 0.55), 0 44px 90px -44px hsl(var(--syn-black) / 0.85); }
+.synapse .glass::before { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; opacity: 0.16; mix-blend-mode: overlay; pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+/* the bevel: a hairline rim that catches light at the top-left and again, faintly, at the bottom-right */
+.synapse .glass::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(155deg, hsl(var(--syn-white) / 0.42), hsl(var(--syn-white) / 0.08) 26%, hsl(var(--syn-white) / 0.02) 58%, hsl(var(--syn-ice) / 0.2));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.synapse .hero-foot > .glass { max-width: 640px; }
+.synapse .close .glass { margin-top: 28px; padding: clamp(40px, 5vw, 80px) clamp(30px, 5vw, 90px); }
+
+/* responsive */
+@media (max-width: 900px) {
+  .synapse nav.top { display: none; }
+  .synapse .menu-btn { display: inline-block; }
+  .synapse .hero { justify-content: flex-start; }
+  .synapse .word { position: relative; top: auto; transform: none; margin: 36svh 0 3vh; font-size: 19vw; }
+  .synapse .btn { padding: 14px 18px; font-size: 13.5px; white-space: nowrap; }
+  .synapse .split, .synapse .hero-foot, .synapse .concepts { grid-template-columns: 1fr; }
+  .synapse .offset { padding-left: 0; }
+  .synapse .coord { align-items: flex-start; text-align: left; }
+  .synapse .eco { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .synapse .check .geo { opacity: 0.25; width: 90%; right: -30%; }
+}
+@media (max-width: 560px) {
+  .synapse .eco { grid-template-columns: 1fr; }
+  .synapse .orb { display: grid; grid-template-columns: 110px 1fr; gap: 0 20px; align-items: center; }
+  .synapse .orb .idx { grid-column: 1 / -1; }
+  .synapse .orb .node { grid-row: span 2; margin: 0; width: 100px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.synapse-page { scroll-behavior: auto; }
+  .synapse .ball, .synapse .ball::after, .synapse .node-pool, .synapse .scrollcue span, .synapse .geo .ring-a, .synapse .syn::after { animation: none !important; }
+  .synapse .reveal .w, .synapse .fade, .synapse .word, .synapse .syn { transition: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
+  .synapse .geo path, .synapse .geo circle, .synapse .geo line { stroke-dashoffset: 0 !important; transition: none !important; }
+  .synapse .geo .inscr { opacity: 0.9; transition: none; }
+}
+.synapse .concept.glass { border-top: 1px solid hsl(var(--syn-white) / 0.14); padding-top: clamp(26px, 3vw, 40px); }
+.synapse .orb h3 { align-items: flex-start; }
+.synapse .orb h3 .syn { margin-top: 0.48em; }
