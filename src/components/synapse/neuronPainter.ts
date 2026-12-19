@@ -49,6 +49,32 @@ export class NeuronPainter {
     else ctx.fillRect(x - sz / 2, y - sz / 2, sz, sz);
   }
 
+  private shard(x: number, y: number, angle: number, length: number, width: number, variant: number, a: number) {
+    const ctx = this.ctx, fx = Math.cos(angle), fy = Math.sin(angle);
+    // Unequal broken edges: slivers, chipped plates and pointed mineral fragments.
+    const shapes = [
+      [[-0.55, -0.12], [0.56, -0.08], [0.17, 0.48], [-0.34, 0.23]],
+      [[-0.48, -0.32], [0.13, -0.49], [0.57, -0.03], [0.23, 0.38], [-0.37, 0.19]],
+      [[-0.57, -0.16], [0.44, -0.32], [0.61, 0.04], [-0.19, 0.46]],
+      [[-0.43, -0.38], [0.38, -0.21], [0.55, 0.15], [-0.02, 0.43], [-0.51, 0.05]],
+    ];
+    const points = shapes[variant % shapes.length];
+    const point = (u: number, v: number) => [x + fx * u * length - fy * v * width, y + fy * u * length + fx * v * width];
+    ctx.beginPath();
+    points.forEach(([u, v], i) => { const [px, py] = point(u, v); if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); });
+    ctx.closePath();
+    ctx.fillStyle = rgba([207, 224, 238], a * 0.09); ctx.fill();
+    ctx.lineWidth = 0.35; ctx.lineCap = "butt";
+    ctx.strokeStyle = rgba([226, 236, 246], a * 0.62); ctx.stroke();
+    // One offset triangular facet, not crossing axes or glittering highlights.
+    const [sx, sy] = point(-0.07, -0.04);
+    const [ax, ay] = point(...points[1] as [number, number]);
+    const [bx, by] = point(...points[2] as [number, number]);
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ax, ay); ctx.lineTo(bx, by); ctx.closePath();
+    ctx.fillStyle = rgba([244, 247, 250], a * 0.12); ctx.fill();
+    ctx.strokeStyle = rgba([244, 247, 250], a * 0.22); ctx.stroke();
+  }
+
   tendril(core: Core, tx: number, ty: number, t: number, seed: Seed, strength: number, fireAge: number, key: unknown) {
     const ctx = this.ctx;
     const dx = tx - core.x, dy = ty - core.y, dist = Math.hypot(dx, dy) || 1, nx = -dy / dist, ny = dx / dist;
@@ -91,60 +117,37 @@ export class NeuronPainter {
         ctx.beginPath(); ctx.moveTo(px - nxx * L, py - nyy * L); ctx.lineTo(px, py); ctx.stroke();
       } else this.spark(px, py, 0.35 + P[o + 5] * 0.5, PAL[P[o + 4]], a * 0.6);
     }
-    // six-fold dendrites: the path is one axis, four arms complete the hexagon; each arm carries tapering side needles.
-    // They grow outward a moment after the connection has passed, like frost spreading on glass.
+    // Varied faceted shards drift outward along the same living connection.
     ctx.lineWidth = 0.3; ctx.lineCap = "butt";
     const N = 24;
     for (let i = 1; i < N; i++) {
-      const k = i / N; if (k > grow) break;
+      const o = i * 6;
+      const k = ((P[o] + t * P[o + 1] * 0.42) % 1) * grow;
       const g0 = fireAge < 99 ? Math.min(1, Math.max(0, (fireAge - k * 1.4 - 0.15) / 2.2)) : 0.5;
       const gr = 1 - Math.pow(1 - g0, 3); if (gr <= 0.01) continue;
       const [x, y, ux, uy] = bez(core, c1x, c1y, c2x, c2y, tx, ty, k);
       const tl = Math.hypot(ux, uy) || 1, fx = ux / tl, fy = uy / tl;
       const env = Math.sin(Math.PI * k);
       const wv = Math.sin(k * 14 - t * 1.6 + seed.b * 6) * 7 * env;
-      const bx = x - fy * wv, by = y + fx * wv;
+      const offset = wv + P[o + 2] * (3 + 8 * env);
+      const bx = x - fy * offset, by = y + fx * offset;
       const vary = 0.55 + 0.45 * Math.abs(Math.sin(i * 2.31 + seed.a * 9)); // every crystal its own size
       const len = (3 + 11 * env) * vary * gr * (0.92 + 0.08 * Math.sin(t * 0.3 + i * 1.7));
-      ctx.strokeStyle = rgba([226, 236, 246], (0.2 + 0.1 * vary) * strength); ctx.beginPath();
-      for (let arm = 0; arm < 4; arm++) {
-        const fwd = arm < 2, side = arm % 2 ? 1 : -1;
-        const ca = fwd ? 0.5 : -0.5, sa = 0.866 * side, al = fwd ? len : len * 0.62;
-        const ax = fx * ca - fy * sa, ay = fy * ca + fx * sa;
-        ctx.moveTo(bx, by); ctx.lineTo(bx + ax * al, by + ay * al);
-        for (let j = 1; j <= 3; j++) { // side needles at 60° to the arm, shorter toward the tip
-          const mx = bx + (ax * al * j) / 4, my = by + (ay * al * j) / 4, l2 = al * 0.34 * (1 - j / 5);
-          const d1x = fwd ? fx : -fx, d1y = fwd ? fy : -fy;                       // parallel to the path axis
-          const d2x = ax - d1x, d2y = ay - d1y;                                    // the third lattice direction (unit length)
-          ctx.moveTo(mx, my); ctx.lineTo(mx + d1x * l2, my + d1y * l2);
-          ctx.moveTo(mx, my); ctx.lineTo(mx + d2x * l2, my + d2y * l2);
-          if (j === 1 && al > 7) { const ex = mx + d1x * l2 * 0.6, ey = my + d1y * l2 * 0.6; ctx.moveTo(ex, ey); ctx.lineTo(ex + ax * l2 * 0.35, ey + ay * l2 * 0.35); }
-        }
-      }
-      ctx.stroke();
+      const fade = Math.sin(Math.PI * k);
+      this.shard(bx, by, Math.atan2(fy, fx) + (P[o + 5] - 0.5) * 1.1,
+        len * (1.15 + P[o + 5]), len * (0.35 + P[o + 5] * 0.65), i,
+        (0.3 + 0.15 * vary) * strength * fade);
     }
     const g = ctx.createRadialGradient(tx, ty, 0, tx, ty, 26); // the synapse glow
     g.addColorStop(0, rgba([240, 246, 252], 0.3 * strength)); g.addColorStop(1, "rgba(207,224,238,0)");
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(tx, ty, 26, 0, Math.PI * 2); ctx.fill();
-    if (fireAge < 3.4) { // when it fires, a single hexagonal frost crystal blooms around the dot and melts away
+    if (fireAge < 3.4) { // a few asymmetrical facets settle into the reference point
       const fr = fireAge / 3.4, gr = 1 - Math.pow(1 - Math.min(1, fr * 1.6), 3), fadeOut = Math.pow(1 - fr, 1.5);
       const R = 9 + 21 * gr, rot = seed.a * 3;
-      ctx.lineWidth = 0.35; ctx.strokeStyle = rgba([232, 240, 248], 0.5 * fadeOut); ctx.beginPath();
-      for (let arm = 0; arm < 6; arm++) {
-        const an = rot + (arm * Math.PI) / 3, cx = Math.cos(an), sy = Math.sin(an);
-        ctx.moveTo(tx + cx * 7, ty + sy * 7); ctx.lineTo(tx + cx * R, ty + sy * R);
-        for (let j = 1; j <= 3; j++) {
-          const rr = 7 + ((R - 7) * j) / 4, l2 = (R - 7) * 0.3 * (1 - j / 5);
-          for (const sd of [-1, 1]) {
-            const a2 = an + (sd * Math.PI) / 3;
-            ctx.moveTo(tx + cx * rr, ty + sy * rr); ctx.lineTo(tx + cx * rr + Math.cos(a2) * l2, ty + sy * rr + Math.sin(a2) * l2);
-          }
-        }
-      }
-      ctx.stroke();
-      for (let i = 0; i < 18; i++) { // a little crystal dust carried outward
-        const ang = i * 2.399 + seed.a * 6, rr = 10 + gr * (26 + (i % 5) * 7);
-        this.spark(tx + Math.cos(ang) * rr, ty + Math.sin(ang) * rr, 0.4 + (i % 3) * 0.15, PAL[i % PAL.length], fadeOut * 0.35);
+      for (let i = 0; i < 5; i++) {
+        const ang = rot + i * 2.399, rr = 7 + (1 - gr) * R;
+        this.shard(tx + Math.cos(ang) * rr, ty + Math.sin(ang) * rr,
+          ang + 0.4, 5 + (i % 3) * 3, 3 + (i % 2) * 2, i, fadeOut * 0.45);
       }
     }
   }
