@@ -12,6 +12,7 @@ const Arrow = () => <span className="arr" aria-hidden="true">→</span>;
 
 export const HeroSection = ({ onSystemCheck, onWaitlist }: Actions) => (
   <section className="hero">
+    <Instrument on className="hero-geo" />
     <div className="word" aria-hidden="true">Mind<i>sphere</i></div>
     <div className="wrap hero-foot">
       <Glass>

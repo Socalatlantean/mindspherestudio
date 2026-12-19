@@ -44,7 +44,7 @@ html.synapse-page body { background: hsl(216 22% 4.5%); }
 .synapse .cols { position: fixed; inset: 0; z-index: 1; pointer-events: none; display: grid; grid-template-columns: repeat(6, 1fr); padding: 0 clamp(20px, 4vw, 56px); }
 .synapse .cols i { border-left: 1px solid hsl(var(--syn-text) / 0.045); }
 .synapse .cols i:last-child { border-right: 1px solid hsl(var(--syn-text) / 0.045); }
-.synapse .grain { position: fixed; inset: -50%; z-index: 3; pointer-events: none; opacity: 0.018;
+.synapse .grain { position: fixed; inset: -50%; z-index: 3; pointer-events: none; opacity: 0.075;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 .synapse main, .synapse header, .synapse footer { position: relative; z-index: 4; }
@@ -66,17 +66,17 @@ html.synapse-page body { background: hsl(216 22% 4.5%); }
 
 /* type */
 .synapse .eyebrow { display: flex; align-items: center; gap: 14px; color: var(--dim); }
-.synapse .syn { width: 4px; height: 4px; border-radius: 50%; flex: none; position: relative; background: var(--ice); opacity: 0.6; }
+.synapse .syn { width: 9px; height: 9px; border-radius: 50%; flex: none; position: relative; background: var(--pearl); box-shadow: 0 0 0 1px hsl(var(--syn-white) / 0.25), 0 0 16px 3px hsl(var(--syn-ice) / 0.4); transform: scale(0.4); opacity: 0.35; transition: transform 1.2s var(--ease), opacity 1.2s; }
 .synapse .syn::after { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 1px solid hsl(var(--syn-ice) / 0.7); opacity: 0; transform: scale(0.3); }
 .synapse .on .syn, .synapse .syn.on { transform: scale(1); opacity: 1; }
-.synapse .syn::after { display: none; }
+.synapse .on .syn::after, .synapse .syn.on::after { animation: syn-fire 1.8s var(--ease) 0.2s 1; }
 @keyframes syn-fire { 0% { opacity: 1; transform: scale(0.3); } 100% { opacity: 0; transform: scale(2.6); } }
 .synapse h1, .synapse h2, .synapse h3 { font-family: var(--serif); font-weight: 400; margin: 0; letter-spacing: -0.015em; text-shadow: 0 0 30px hsl(var(--syn-void) / 0.55), 0 0 2px hsl(var(--syn-void) / 0.4); }
 .synapse h2 { font-size: clamp(44px, 6.4vw, 104px); line-height: 0.95; }
 .synapse h3 { font-size: clamp(28px, 2.6vw, 40px); line-height: 1.05; }
 .synapse em { font-style: italic; }
 .synapse .lede { font-size: clamp(17px, 1.35vw, 21px); color: var(--dim); max-width: 34em; text-shadow: 0 0 18px hsl(var(--syn-void) / 0.9); }
-.synapse .reveal .w { display: inline-block; opacity: 0; transform: translateY(0.15em); transition: opacity 0.8s var(--ease), transform 1s var(--ease); }
+.synapse .reveal .w { display: inline-block; opacity: 0; transform: translateY(0.6em); filter: blur(8px); transition: opacity 1.2s var(--ease), transform 1.4s var(--ease), filter 1.2s var(--ease); }
 .synapse .reveal.on .w { opacity: 1; transform: none; filter: none; }
 .synapse .fade { opacity: 0; transform: translateY(24px); transition: opacity 1.4s var(--ease) 0.25s, transform 1.6s var(--ease) 0.25s; }
 .synapse .on .fade, .synapse .fade.on { opacity: 1; transform: none; }
@@ -109,7 +109,7 @@ html.synapse-page body { background: hsl(216 22% 4.5%); }
 .synapse .cta { display: flex; gap: 12px; flex-wrap: wrap; }
 .synapse .coord { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; color: var(--dim); text-align: right; }
 .synapse .scrollcue { display: flex; align-items: center; gap: 10px; }
-.synapse .scrollcue span { width: 1px; height: 28px; background: linear-gradient(var(--text), transparent); opacity: 0.4; }
+.synapse .scrollcue span { width: 1px; height: 38px; background: linear-gradient(var(--text), transparent); animation: syn-cue 2.6s var(--ease) infinite; transform-origin: top; }
 @keyframes syn-cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
 .synapse .hero-geo { left: 50%; top: 34%; width: min(104vmin, 1020px); margin-left: calc(min(104vmin, 1020px) / -2); margin-top: calc(min(104vmin, 1020px) / -2); opacity: 0.32; }
 
@@ -196,17 +196,19 @@ html.synapse-page body { background: hsl(216 22% 4.5%); }
 .synapse footer .mark { color: var(--text); display: block; }
 
 /* frosted glass: text sits on glass so the light never swallows it */
-.synapse .glass { position: relative; border-radius: 22px; padding: clamp(26px, 3vw, 44px); isolation: isolate;
+.synapse .glass { position: relative; border-radius: 28px; padding: clamp(26px, 3vw, 44px); isolation: isolate;
   background:
-    linear-gradient(160deg, hsl(var(--syn-white) / 0.045), hsl(var(--syn-white) / 0.015));
+    radial-gradient(120% 70% at 12% 0%, hsl(var(--syn-white) / 0.07), hsl(var(--syn-white) / 0) 60%),
+    linear-gradient(180deg, hsl(var(--syn-white) / 0.055), hsl(var(--syn-white) / 0.012) 58%, hsl(var(--syn-ice) / 0.028));
   -webkit-backdrop-filter: blur(30px) saturate(125%) brightness(1.05); backdrop-filter: blur(30px) saturate(125%) brightness(1.05);
   border: 1px solid hsl(var(--syn-white) / 0.07);
-  box-shadow: inset 0 1px 0 hsl(var(--syn-white) / 0.07), 0 24px 60px -40px hsl(var(--syn-black) / 0.6); }
-.synapse .glass::before { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; opacity: 0.025; mix-blend-mode: overlay; pointer-events: none;
+  box-shadow: inset 0 1px 0 hsl(var(--syn-white) / 0.22), inset 0 0 0 1px hsl(var(--syn-white) / 0.02), inset 0 -30px 50px -40px hsl(var(--syn-ice) / 0.16),
+    0 1px 0 hsl(var(--syn-black) / 0.5), 0 14px 28px -18px hsl(var(--syn-black) / 0.55), 0 44px 90px -44px hsl(var(--syn-black) / 0.85); }
+.synapse .glass::before { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; opacity: 0.16; mix-blend-mode: overlay; pointer-events: none;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
 /* the bevel: a hairline rim that catches light at the top-left and again, faintly, at the bottom-right */
 .synapse .glass::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
-  background: linear-gradient(155deg, hsl(var(--syn-white) / 0.12), hsl(var(--syn-white) / 0.03) 58%, hsl(var(--syn-ice) / 0.07));
+  background: linear-gradient(155deg, hsl(var(--syn-white) / 0.42), hsl(var(--syn-white) / 0.08) 26%, hsl(var(--syn-white) / 0.02) 58%, hsl(var(--syn-ice) / 0.2));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
 .synapse .hero-foot > .glass { max-width: 640px; }
 .synapse .close .glass { margin-top: 28px; padding: clamp(40px, 5vw, 80px) clamp(30px, 5vw, 90px); }
@@ -215,8 +217,8 @@ html.synapse-page body { background: hsl(216 22% 4.5%); }
 @media (max-width: 900px) {
   .synapse nav.top { display: none; }
   .synapse .menu-btn { display: inline-block; }
-  .synapse .hero { justify-content: flex-start; padding-top: 80px; }
-  .synapse .word { position: relative; top: auto; transform: none; margin: 20svh 0 4vh; font-size: 19vw; }
+  .synapse .hero { justify-content: flex-start; }
+  .synapse .word { position: relative; top: auto; transform: none; margin: 36svh 0 3vh; font-size: 19vw; }
   .synapse .btn { padding: 14px 18px; font-size: 13.5px; white-space: nowrap; }
   .synapse .split, .synapse .hero-foot, .synapse .concepts { grid-template-columns: 1fr; }
   .synapse .offset { padding-left: 0; }
