@@ -44,30 +44,54 @@ export const FieldCanvas = () => {
     const field = ref.current;
     const gl = field?.getContext("webgl", { antialias: false, premultipliedAlpha: false });
     if (!field || !gl) return;
-    const sh = (type: number, src: string) => { const s = gl.createShader(type)!; gl.shaderSource(s, src); gl.compileShader(s); return s; };
-    const prog = gl.createProgram()!;
-    gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
-    gl.useProgram(prog);
-    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    const loc = gl.getAttribLocation(prog, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const u = (n: string) => gl.getUniformLocation(prog, n);
-    const uRes = u("uRes"), uTime = u("uTime"), uCore = u("uCore"), uR = u("uR"), uScroll = u("uScroll"), uCharge = u("uCharge");
+    const lose = gl.getExtension("WEBGL_lose_context");
+    let off = () => {};
 
-    const off = engine.subscribe((f) => {
-      const s = f.fieldScale;
-      const w = Math.round(f.W * s), h = Math.round(f.H * s);
-      if (field.width !== w || field.height !== h) { field.width = w; field.height = h; gl.viewport(0, 0, w, h); }
-      gl.uniform2f(uRes, w, h); gl.uniform1f(uTime, f.t);
-      gl.uniform2f(uCore, f.core.x * s, (f.H - f.core.y) * s); gl.uniform1f(uR, f.core.r * s);
-      gl.uniform1f(uScroll, Math.min(1, f.scrollY / f.H));
-      gl.uniform1f(uCharge, f.charge);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-    }, ORDER.field);
+    // Builds the shader on the current context; runs again whenever the browser hands the context back.
+    const start = () => {
+      off();
+      const sh = (type: number, src: string) => { const s = gl.createShader(type)!; gl.shaderSource(s, src); gl.compileShader(s); return s; };
+      const prog = gl.createProgram();
+      if (!prog) return;
+      gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+      gl.useProgram(prog);
+      const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      const u = (n: string) => gl.getUniformLocation(prog, n);
+      const uRes = u("uRes"), uTime = u("uTime"), uCore = u("uCore"), uR = u("uR"), uScroll = u("uScroll"), uCharge = u("uCharge");
+      gl.viewport(0, 0, field.width, field.height);
 
-    return () => { off(); gl.getExtension("WEBGL_lose_context")?.loseContext(); };
+      const stop = engine.subscribe((f) => {
+        if (gl.isContextLost()) return;
+        const s = f.fieldScale;
+        const w = Math.round(f.W * s), h = Math.round(f.H * s);
+        if (field.width !== w || field.height !== h) { field.width = w; field.height = h; gl.viewport(0, 0, w, h); }
+        gl.uniform2f(uRes, w, h); gl.uniform1f(uTime, f.t);
+        gl.uniform2f(uCore, f.core.x * s, (f.H - f.core.y) * s); gl.uniform1f(uR, f.core.r * s);
+        gl.uniform1f(uScroll, Math.min(1, f.scrollY / f.H));
+        gl.uniform1f(uCharge, f.charge);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }, ORDER.field);
+      off = () => { stop(); off = () => {}; };
+    };
+
+    // The core light must survive a dropped graphics context (tab sleep, GPU reset, a live code update).
+    const onLost = (e: Event) => { e.preventDefault(); off(); };
+    const onRestored = () => start();
+    field.addEventListener("webglcontextlost", onLost);
+    field.addEventListener("webglcontextrestored", onRestored);
+
+    if (gl.isContextLost()) lose?.restoreContext();
+    else start();
+
+    return () => {
+      off();
+      field.removeEventListener("webglcontextlost", onLost);
+      field.removeEventListener("webglcontextrestored", onRestored);
+    };
   }, [engine]);
 
   return <canvas ref={ref} className="field" aria-hidden="true" />;
