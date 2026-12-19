@@ -170,3 +170,28 @@
     animation: slowDrift 20s ease-in-out infinite;
   }
 }
+
+/* Spectral optics — homepage art direction */
+.spectral-home { --background: 210 20% 97%; --foreground: 220 25% 12%; --primary: 218 85% 38%; --primary-foreground: 0 0% 100%; --muted-foreground: 220 15% 34%; }
+.spectral-home h1,.spectral-home h2,.spectral-home h3 {font-family:'DM Sans',sans-serif; font-weight:500; letter-spacing:-.055em;}
+.spectral-hero-layout {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:28px;position:relative;}
+.spectral-copy h1 {font-size:clamp(3.5rem,7.8vw,8rem);line-height:.92;}
+.spectral-copy p {font-family:'DM Sans',sans-serif;}
+.spectral-hero-layout > div:nth-child(2){grid-column:1;justify-content:flex-start;flex-wrap:wrap;}
+.spectral-art {grid-column:2;grid-row:1 / span 2;display:grid;place-items:center;min-height:440px;position:relative;isolation:isolate;}
+.spectral-art:before {content:'';position:absolute;inset:0;border-radius:48%;background:radial-gradient(ellipse,#a0dcff 0%,#e5d9ff 35%,transparent 70%);filter:blur(36px);z-index:-1;}
+.spectral-orb {width:min(100%,460px);aspect-ratio:1;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(circle at 32% 22%,#fff 0%,transparent 28%),radial-gradient(ellipse at 70% 80%,#ff9c49,transparent 48%),radial-gradient(ellipse at 20% 65%,#29d9ff,transparent 50%),linear-gradient(145deg,#b7ddff,#3c38b9 55%,#ff65a3);box-shadow:inset 0 0 24px 8px #ffffffa0,inset -18px -24px 55px #17266b70,0 35px 80px #4265a33b;animation:spectral-float 9s ease-in-out infinite;}
+.spectral-orb i {position:absolute;inset:24% -15%;border-radius:50%;border:16px solid transparent;border-top-color:#c7ffff;border-bottom-color:#ffbe73;filter:blur(7px);transform:rotate(-24deg);mix-blend-mode:screen;animation:spectral-wave 11s ease-in-out infinite alternate;}
+.spectral-orb i:nth-child(2){transform:rotate(28deg);border-top-color:#ff75ac;border-bottom-color:#72aaff;animation-delay:-4s;}
+.spectral-orb i:nth-child(3){inset:12% -8%;border-top-color:#fff;border-bottom-color:#9a7aff;animation-delay:-7s;}
+.spectral-instrument {grid-column:1/-1;max-width:620px;width:100%;margin:auto;}
+.spectral-home .glass-card {border-radius:32px;background:linear-gradient(145deg,#ffffffc9,#d7e9fa65 45%,#e8d9f16b);border:1px solid #ffffffd9;box-shadow:inset 0 2px 12px #ffffffd9, inset 0 -8px 24px #a9c9e52b,0 18px 50px #25446c16;backdrop-filter:blur(24px);}
+.spectral-home .glass-card:hover {box-shadow:inset 0 2px 12px #fff,0 22px 60px #25446c28;}
+.spectral-home section:nth-of-type(3) .glass-card {background:radial-gradient(ellipse at 12% 85%,#a8efff,transparent 55%),radial-gradient(ellipse at 90% 10%,#f8b3d4,transparent 55%),#edf2ff;}
+.spectral-home section:nth-of-type(5) .glass-card:nth-child(2n){background:radial-gradient(ellipse at 90% 90%,#ffc49b,transparent 65%),#fff1f5;}
+.spectral-home section:nth-of-type(5) .glass-card:nth-child(2n+1){background:radial-gradient(ellipse at 90% 90%,#a6dfff,transparent 65%),#eff5ff;}
+.spectral-home .text-gradient {background-image:linear-gradient(100deg,#174eb5,#7135a0,#b84268);}
+@keyframes spectral-float {50%{transform:translateY(-14px) rotate(4deg);}}
+@keyframes spectral-wave {to{transform:rotate(42deg) scaleY(.68);}}
+@media(max-width:767px){.spectral-hero-layout{grid-template-columns:1fr;gap:16px}.spectral-art{grid-column:1;grid-row:2;min-height:0;padding:20px 12px}.spectral-orb{max-width:320px}.spectral-hero-layout>div:nth-child(2){grid-row:3;justify-content:center}.spectral-copy{text-align:center}.spectral-instrument{grid-row:4}.spectral-hero{padding-bottom:32px}}
+@media(prefers-reduced-motion:reduce){.spectral-orb,.spectral-orb i{animation:none}}
