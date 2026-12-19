@@ -25,6 +25,7 @@ export const NeuronCanvas = () => {
       }
       ctx.clearRect(0, 0, W, H);
       ctx.globalCompositeOperation = "lighter";
+      painter.dust(core, t);
       for (const s of fired.keys()) if (!engine.synapses.has(s)) { fired.delete(s); painter.forget(s); }
       for (const [s, index] of engine.synapses) {
         const r = s.getBoundingClientRect();
@@ -34,9 +35,8 @@ export const NeuronCanvas = () => {
         if (vis > 0.35 && !fired.has(s)) { fired.set(s, t); s.classList.add("on"); }
         // reduced motion: a fired connection is simply fully grown
         const age = fired.has(s) ? (f.reduce ? 50 : t - fired.get(s)!) : 99;
-        // Connections are a quiet detail below the opening, never over the wordmark.
-        if (f.scrollY < H * 0.65) continue;
-        painter.tendril(core, tx, ty, t * 0.35, seedFor(index), vis * (fired.has(s) ? 1 : 0.3) * (W < 900 ? 0.12 : 0.2), f.reduce ? age : Math.max(age, 3.5), s);
+        if (age < 2) f.charge = Math.max(f.charge, 1 - age / 2);
+        painter.tendril(core, tx, ty, t, seedFor(index), vis * (fired.has(s) ? 1 : 0.3) * (W < 900 ? 0.75 : 1), age, s);
       }
       ctx.globalCompositeOperation = "source-over";
     }, ORDER.neurons);

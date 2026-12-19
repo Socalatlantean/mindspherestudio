@@ -15,7 +15,7 @@ export const HeroSection = ({ onSystemCheck, onWaitlist }: Actions) => (
     <div className="word" aria-hidden="true">Mind<i>sphere</i></div>
     <div className="wrap hero-foot">
       <Glass>
-        <div className="eyebrow mono" style={{ marginBottom: 18 }}>Mindsphere · 00</div>
+        <div className="eyebrow mono" style={{ marginBottom: 18 }}><Synapse />Mindsphere · 00</div>
         <Reveal as="h1">A future-facing system for human clarity, coherence, and intelligence.</Reveal>
         <p className="lede fade">Mindsphere integrates psychology, technology, and design to help people regain clarity, regulate attention, and live with intention in an accelerated world.</p>
         <div className="cta fade">
