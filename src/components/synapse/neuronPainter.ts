@@ -6,7 +6,8 @@ type RGB = [number, number, number];
 
 export const seedFor = (i: number): Seed => ({ a: (Math.sin(i * 12.9898) * 43758.5453) % 1, b: (Math.sin(i * 78.233) * 12543.32) % 1 });
 
-const PAL: RGB[] = [[255, 255, 255], [244, 247, 250], [226, 236, 246], [207, 224, 238], [190, 204, 222], [220, 222, 236]];
+// Predominantly silver glass; blue refraction and sparse champagne edge reflections.
+const PAL: RGB[] = [[242, 248, 255], [205, 225, 248], [155, 193, 240], [126, 161, 222], [184, 214, 242], [215, 225, 244], [237, 219, 177], [211, 231, 242]];
 const PER = 340;
 const rgba = (c: RGB, a: number) => "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a + ")";
 
@@ -63,16 +64,23 @@ export class NeuronPainter {
     ctx.beginPath();
     points.forEach(([u, v], i) => { const [px, py] = point(u, v); if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); });
     ctx.closePath();
-    ctx.fillStyle = rgba([207, 224, 238], a * 0.09); ctx.fill();
+    ctx.fillStyle = rgba([117, 143, 181], a * 0.12); ctx.fill();
     ctx.lineWidth = 0.35; ctx.lineCap = "butt";
-    ctx.strokeStyle = rgba([226, 236, 246], a * 0.62); ctx.stroke();
+    const [edgeX, edgeY] = point(-0.55, 0);
+    const [tipX, tipY] = point(0.6, 0);
+    const edge = ctx.createLinearGradient(edgeX, edgeY, tipX, tipY);
+    edge.addColorStop(0, rgba([119, 158, 219], a * 0.55));
+    edge.addColorStop(0.44, rgba([195, 224, 251], a * 0.8));
+    edge.addColorStop(0.7, rgba(variant % 5 === 0 ? [237, 219, 177] : [238, 246, 255], a * 0.95));
+    edge.addColorStop(1, rgba([139, 183, 236], a * 0.5));
+    ctx.strokeStyle = edge; ctx.stroke();
     // One offset triangular facet, not crossing axes or glittering highlights.
     const [sx, sy] = point(-0.07, -0.04);
     const [ax, ay] = point(...points[1] as [number, number]);
     const [bx, by] = point(...points[2] as [number, number]);
     ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ax, ay); ctx.lineTo(bx, by); ctx.closePath();
-    ctx.fillStyle = rgba([244, 247, 250], a * 0.12); ctx.fill();
-    ctx.strokeStyle = rgba([244, 247, 250], a * 0.22); ctx.stroke();
+    ctx.fillStyle = rgba(PAL[variant % PAL.length], a * 0.18); ctx.fill();
+    ctx.strokeStyle = rgba([214, 234, 255], a * 0.34); ctx.stroke();
   }
 
   tendril(core: Core, tx: number, ty: number, t: number, seed: Seed, strength: number, fireAge: number, key: unknown) {
@@ -92,7 +100,7 @@ export class NeuronPainter {
         const px = x - (uy / tl) * wv, py = y + (ux / tl) * wv;
         if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
       }
-      ctx.strokeStyle = rgba([207, 224, 238], al * strength); ctx.lineWidth = w; ctx.lineCap = "round"; ctx.stroke();
+      ctx.strokeStyle = rgba([158, 191, 234], al * strength); ctx.lineWidth = w; ctx.lineCap = "round"; ctx.stroke();
     }
     // --- frost under a microscope: finer, quieter, and it grows ---
     const P = this.partsFor(key, PER); // hair-fine needles set on the crystal lattice (0° / ±60° to the flow), and dust-sized specks
