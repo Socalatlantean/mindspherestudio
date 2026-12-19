@@ -29,7 +29,6 @@ const FS = [
   "  col+=irid*bloom*(.6+.2*breath)*(1.+uCharge*.4);",
   "  col+=vec3(1.,.97,.96)*(exp(-d*d*34.)*.75+exp(-d*6.)*.12*(.8+.4*breath));",
   "  col+=irid*exp(-d*1.7)*.08;",
-  "  float glint=step(.9965, h(floor(p*.8)+floor(t*6.)*.13))*exp(-d*1.3); col+=vec3(1.)*glint*1.4;",
   "  float v=smoothstep(1.45,.25,length((p-.5*uRes)/uRes.y)); col*=mix(.55,1.,v); col*=mix(1.,.82,uScroll);",
   "  col+=(h(p+t)-.5)*.018; gl_FragColor=vec4(col,1.);",
   "}",

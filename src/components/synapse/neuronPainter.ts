@@ -8,7 +8,6 @@ export const seedFor = (i: number): Seed => ({ a: (Math.sin(i * 12.9898) * 43758
 
 const PAL: RGB[] = [[255, 255, 255], [244, 247, 250], [226, 236, 246], [207, 224, 238], [190, 204, 222], [220, 222, 236]];
 const PER = 340;
-const EMB = 320;
 const rgba = (c: RGB, a: number) => "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a + ")";
 
 function bez(core: Core, c1x: number, c1y: number, c2x: number, c2y: number, tx: number, ty: number, k: number) {
@@ -23,10 +22,8 @@ function bez(core: Core, c1x: number, c1y: number, c2x: number, c2y: number, tx:
 
 export class NeuronPainter {
   private particles = new Map<unknown, Float32Array>();
-  private emb: Float32Array;
 
   constructor(private ctx: CanvasRenderingContext2D) {
-    this.emb = this.partsFor("__core", EMB);
   }
 
   forget(key: unknown) { this.particles.delete(key); }
@@ -149,17 +146,6 @@ export class NeuronPainter {
         const ang = i * 2.399 + seed.a * 6, rr = 10 + gr * (26 + (i % 5) * 7);
         this.spark(tx + Math.cos(ang) * rr, ty + Math.sin(ang) * rr, 0.4 + (i % 3) * 0.15, PAL[i % PAL.length], fadeOut * 0.35);
       }
-    }
-  }
-
-  dust(core: Core, t: number) {
-    const emb = this.emb;
-    for (let i = 0; i < EMB; i++) {
-      const o = i * 6; const life = (emb[o] + t * emb[o + 1] * 0.6) % 1;
-      const ang = emb[o + 3] + life * (1.2 + emb[o + 2] * 0.4) + t * 0.03; const r = core.r * (0.12 + life * (0.75 + Math.abs(emb[o + 2]) * 0.3));
-      const tw = Math.pow(0.5 + 0.5 * Math.sin(t * (1.5 + emb[o + 5] * 4) + emb[o + 3] * 3), 4);
-      const a = Math.sin(Math.PI * life) * (0.15 + 0.85 * tw) * (1 - core.dock * 0.4); if (a < 0.03) continue;
-      this.spark(core.x + Math.cos(ang) * r, core.y + Math.sin(ang) * r * 0.92, 0.5 + emb[o + 5] * 0.8, PAL[emb[o + 4]], a * 0.6);
     }
   }
 }

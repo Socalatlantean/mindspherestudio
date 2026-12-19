@@ -25,7 +25,6 @@ export const NeuronCanvas = () => {
       }
       ctx.clearRect(0, 0, W, H);
       ctx.globalCompositeOperation = "lighter";
-      painter.dust(core, t);
       for (const s of fired.keys()) if (!engine.synapses.has(s)) { fired.delete(s); painter.forget(s); }
       for (const [s, index] of engine.synapses) {
         const r = s.getBoundingClientRect();
